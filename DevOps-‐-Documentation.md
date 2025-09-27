@@ -4,13 +4,14 @@
 
 Este documento define o **padrão de documentação** utilizado pela **Equipe Neo Horizon** no **GitHub Wiki**, com o objetivo de garantir **consistência**, **clareza** e **facilidade de manutenção**.
 
-A documentação do projeto será feita no **GitHub Wiki**, descrevendo todo o processo de desenvolvimento usando o **Scrum**, dividida em **páginas**, cada uma focada em um tópico específico, conforme descrito nas próximas seções.
+A documentação do projeto será feita no **GitWiki**, descrevendo todo o processo de desenvolvimento do produto usando o SCRUM, dividido em páginas dentro da **GitWiki**. Cada página do Wiki será focada em um tópico específico.
 
-A documentação abrange todo o ciclo do projeto: **o que será feito, como será feito, quais tecnologias e processos serão utilizados**.
+A documentação abrange todo o ciclo do projeto: o que será feito, como será feito, quais tecnologias e processos serão utilizados.
 
-* **[1ª Seção – DevOps](#secao1)**
-* **[2ª Seção – Desenvolvimento](#secao2)**
-* **[3ª Seção – Conclusão](#secao3)**
+* **[1º Seção - DevOps](#secao1)**
+* **[2º Seção - Produto](#secao2)**
+* **[3º Seção - Desenvolvimento](#secao3)**
+* **[4º Seção - Resultado](#secao4)**
 
 ---
 
@@ -18,51 +19,53 @@ A documentação abrange todo o ciclo do projeto: **o que será feito, como ser�
 
 <a id="secao1"></a>
 
-### 1ª Seção: **DevOps**
+### 1º Seção: **DevOps**
 
-**Foco:** Processos, ferramentas e decisões técnicas.
+**Foco:** Conceitos, objetivos e planejamento de processos DevOps.
 
-Esta seção é dedicada à documentação da **implementação de práticas DevOps** pela equipe.
-Cada membro da equipe Neo Horizon tem responsabilidades específicas em DevOps e apresentará, em páginas próprias, **como implementou sua parte do processo**.
+Esta seção aborda **o que é DevOps, sua importância e como será aplicado no projeto**, sem detalhar implementações técnicas.
 
-#### Divisão da seção:
+#### Divisão da Página:
 
 1. **Visão Geral**
 
-   * **Objetivo:** Explicar o conceito de DevOps e a importância de práticas como CI/CD, IaC e testes automatizados.
-   * **Relevância para o projeto:** Descrever o impacto da prática no contexto do projeto, citando **prós, contras, dificuldades e problemas** encontrados.
-
-2. **Implementação**
-
-   * **O que foi feito:** Descrição de como ocorreu a implementação, com uma explicação breve da parte técnica (ex.: arquivos `.yml`, scripts Terraform).
-   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
-     *Exemplo:*
-
-     > Durante a reorganização das páginas da wiki, diversos links internos quebraram. Foi necessário revisar manualmente cada link e garantir seu correto funcionamento.
-
-3. **Justificativas**
-
-   * **Tecnologias escolhidas:** Comparativo breve entre tecnologias alternativas e os motivos da escolha.
-     *Exemplo:*
-
-     > Preferimos o PostgreSQL por seus recursos avançados, como índices eficientes, transações complexas e melhor escalabilidade.
-   * **Decisões de arquitetura:** Justificativas técnicas das escolhas feitas.
-     *Exemplo:*
-
-     > Optamos pelo PostgreSQL devido ao suporte a extensões, recursos de otimização de consultas e compatibilidade com ferramentas open source.
+   * **Objetivo:** Explicar o conceito da prática de DevOps e suas qualidades (ex: CI/CD, IaC, Testes Automatizados).
+   * **Relevância para o projeto:** Benefícios, desafios e cuidados gerais para aplicação do DevOps.
 
 ---
 
 <a id="secao2"></a>
 
-### 2ª Seção: **Desenvolvimento**
+### 2º Seção: **Produto**
 
-**Foco:** Como a equipe constrói e mantém o produto.
+**Foco:** Descrição do problema e da solução proposta, visão geral do produto e benefícios.
+
+#### Páginas da Seção:
+
+1. **Solução do Produto**
+
+   * **Visão geral do problema e solução encontrada**
+
+     * **Contexto do Problema:** Cenário onde o problema ocorre e quem é afetado.
+     * **Problema:** Desafio enfrentado ou falha existente.
+     * **Objetivo da Solução:** O que o projeto pretende resolver.
+     * **Solução Proposta:** Resumo de tecnologias, arquitetura e diferenciais.
+     * **Benefícios Esperados:** Impactos positivos da solução (ex: desempenho, redução de falhas).
+
+---
+
+<a id="secao3"></a>
+
+### 3º Seção: **Desenvolvimento**
+
+**Foco:** Regras do time, implementação técnica e detalhes de construção do produto.
+
+#### Páginas da Seção:
 
 1. **Regras de Desenvolvimento**
 
-   * **Padrões de código:** Convenções adotadas (ex.: padrão de commits, nomenclatura de branches e variáveis).
-   * **Fluxo de branches:** Diagrama exemplificando o fluxo de trabalho.
+   * **Padrões de Código:** Convenções adotadas (ex: commits, nomenclaturas).
+   * **Fluxo de Branches:** Organização de branches para desenvolvimento e integração:
 
      ```
       Feature1 --> Sprint1
@@ -71,14 +74,40 @@ Cada membro da equipe Neo Horizon tem responsabilidades específicas em DevOps e
       Sprint1 -> Merge -> Main
      ```
 
-2. **Práticas e Ferramentas**
+2. **Implementação DevOps**
 
-   * Tecnologias, IDEs, pipelines de CI/CD, ferramentas de testes e integração.
+   * **O que foi feito:** Detalhes de scripts, arquivos `.yml` e infraestrutura.
+   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
+   * **Decisões Técnicas:** Escolhas de tecnologias e justificativas de arquitetura.
+
+3. **Entregas por Sprint**
+
+   * **Sprint 1 – MVP**
+
+     * US-01: [Funcionalidade]
+     * US-02: [Funcionalidade]
+
+   * **Sprint 2 – Melhorias e Novidades**
+
+     * US-03: [Funcionalidade]
+     * US-04: [Funcionalidade]
+
+   * **Sprint 3 – Correções e Monitoramento**
+
+     * US-05: [Funcionalidade]
+     * US-06: [Funcionalidade]
+
+4. **Plano de Escalabilidade**
+
+   * O ambiente deve atender à demanda inicial e ser flexível para evolução futura.
+   * Considerações para crescimento futuro devem ser definidas por função de cada integrante.
 
 ---
 
-<a id="secao3"></a>
+<a id="secao4"></a>
 
-### 3ª Seção: **Conclusão**
+### 4º Seção: **Resultado**
 
-Resumo geral do que foi aprendido com a implementação de DevOps, **principais benefícios obtidos e lições aplicadas nos processos da equipe.**
+#### **Conclusão**
+
+Resumo do que foi aprendido com a implementação do DevOps, principais benefícios obtidos e próximos passos para evolução da prática.
