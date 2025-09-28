@@ -1,108 +1,93 @@
-## Introdução
-
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro do ambiente DevOps da **Equipe Neo Horizon**.
-
-O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, seguindo o padrão de documentação definido no GitWiki.
-
-<a id="secao1"></a>
-
-### 1º Seção: **DevOps**
-
-**Foco:** Conceitos, objetivos e planejamento de processos DevOps.
-
-Esta seção aborda **o que é DevOps, sua importância e como será aplicado no projeto**, sem detalhar implementações técnicas.
-
-#### Divisão da Página:
-
-1. **Visão Geral**
-
-   * **Objetivo:** Explicar o conceito da prática de DevOps e suas qualidades (ex.: CI/CD, IaC, Testes Automatizados).
-   * **Relevância para o projeto:** Benefícios, desafios e cuidados gerais para aplicação do DevOps.
+# Rastreabilidade de Requisitos
 
 ---
 
-<a id="secao2"></a>
+## 1. Introdução
 
-### 2º Seção: **Produto**
+Este documento descreve a função **Rastreabilidade de Requisitos** dentro do ambiente DevOps da **Equipe Neo Horizon**.
 
-**Foco:** Descrição do problema e da solução proposta, visão geral do produto e benefícios.
+O objetivo é detalhar o processo de rastreabilidade no projeto, assegurando que requisitos funcionais, não funcionais, técnicos e de negócio sejam acompanhados desde sua definição até a validação.
 
-#### Páginas da Seção:
+No contexto DevOps, a rastreabilidade conecta backlog, código, testes e monitoramento em produção, permitindo acompanhamento contínuo das entregas.
 
-1. **Solução do Produto**
+**Critérios de sucesso:**
 
-   * **Visão geral do problema e solução encontrada**
-
-     * **Contexto do Problema:** Cenário em que o problema ocorre e quem é afetado.
-     * **Problema:** Desafio enfrentado ou falha existente.
-     * **Objetivo da Solução:** O que o projeto pretende resolver.
-     * **Solução Proposta:** Resumo de tecnologias, arquitetura e diferenciais.
-     * **Benefícios Esperados:** Impactos positivos da solução (ex.: desempenho, redução de falhas).
+- Cada requisito deve possuir identificação única.
+- Estar ligado a artefatos do ciclo de vida (issue, commit, PR, teste, entrega, monitoramento).
+- Ser validado continuamente durante o processo de desenvolvimento e operação.
 
 ---
 
-<a id="secao3"></a>
+## 2. Processo de Rastreabilidade de Requisitos
 
-### 3º Seção: **Desenvolvimento**
+### 2.1 Levantamento e Priorização dos Requisitos
 
-**Foco:** Regras do time, implementação técnica e detalhes de construção do produto.
+O processo inicia-se pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema.
 
-#### Páginas da Seção:
+Esses requisitos são:
 
-1. **Regras de Desenvolvimento**
+- **Validados e priorizados** pelo Product Owner, garantindo foco nas funcionalidades de maior valor.
+- **Documentados** em repositório próprio, detalhando a descrição do requisito, stakeholders impactados e justificativas de negócio.
 
-   * **Padrões de Código:** Convenções adotadas (ex.: commits, nomenclaturas).
-   * **Fluxo de Branches:**
-
-     ```
-      Feature1 --> Sprint1
-      Merge -> Feature2 --> Sprint1
-      Merge -> Feature3 --> Sprint1
-      Sprint1 -> Merge -> Main
-     ```
-
-2. **Implementação DevOps**
-
-   * **O que foi feito:** Detalhes de scripts, arquivos `.yml` e infraestrutura.
-   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
-   * **Ferramentas:**
-
-     * Integração Contínua / CI: [ex.: Jenkins, GitHub Actions]
-     * Testes: [ex.: JUnit, Postman]
-     * Monitoramento / Métricas: [ex.: dashboards, BI, Jira]
-   * **Justificativas Técnicas:**
-
-     * [Explique a escolha das ferramentas e métodos]
-     * [Como cada escolha contribui para a qualidade, segurança e eficiência]
-
-3. **Entregas por Sprint**
-
-   * **Sprint 1 – MVP**
-
-     * US-01: [Funcionalidade]
-     * US-02: [Funcionalidade]
-
-   * **Sprint 2 – Melhorias e Novidades**
-
-     * US-03: [Funcionalidade]
-     * US-04: [Funcionalidade]
-
-   * **Sprint 3 – Correções e Monitoramento**
-
-     * US-05: [Funcionalidade]
-     * US-06: [Funcionalidade]
-
-4. **Plano de Escalabilidade**
-
-   * O ambiente deve atender à demanda inicial e ser flexível para evolução futura.
-   * Considerações para crescimento futuro devem ser definidas por função de cada integrante.
+🔗 Documento público: [Especificação de Requisitos](https://quantumbitbr.github.io/API_5SEM/#/)
 
 ---
 
-<a id="secao4"></a>
+### 2.2 Conversão de Requisitos em Itens de Backlog
 
-### 4º Seção: **Resultado**
+Após validados, os requisitos são **convertidos em User Stories**, que descrevem a necessidade sob a ótica do usuário final.
 
-#### **Conclusão**
+- Cada **Requisito → User Story → Task** é vinculado, garantindo rastreabilidade completa desde a necessidade até a implementação.
+- Essa abordagem mantém a rastreabilidade **vertical** (do requisito ao código) e **horizontal** (entre histórias relacionadas).
 
-Resumo do que foi aprendido com a implementação do DevOps, principais benefícios obtidos e próximos passos para evolução da prática.
+**Exemplo (trecho do backlog atual):**
+
+| ID   | Prioridade | User Story | Sprint | Requisitos Relacionados |
+|------|------------|------------|--------|--------------------------|
+| US01 | Alta       | Como Gerente de Projeto, desejo visualizar todas as métricas em cards. | 1 | RF04 |
+| US05 | Média      | Como Gerente de Projeto, desejo visualizar horas utilizadas por desenvolvedor. | 2 | RF02 |
+| US08 | Baixa      | Como usuário, desejo realizar autenticação com usuário e senha. | 3 | RF06 |
+
+---
+
+### 2.3 Gestão no GitHub Kanban e Zube
+
+A gestão do processo de desenvolvimento é feita em duas camadas:
+
+**GitHub Projects (Kanban):**
+
+- Cada **User Story** está associada a um ou mais requisitos.
+- Cada User Story possui **Issues**, que seguem a nomenclatura:  
+  `[US01] Criar wireframes das telas principais do sistema`
+- **Board Kanban** com colunas representando o fluxo do trabalho:
+  - **Backlog:** Issues futuras, não pertencentes à Sprint vigente.
+  - **To Do:** Issues da Sprint vigente, ainda não iniciadas.
+  - **In Progress:** Issues da Sprint vigente em desenvolvimento.
+  - **In Review:** Issues da Sprint vigente em revisão pelo time.
+  - **Done (Sprint):** Issues da Sprint vigente revisadas e aprovadas.
+  - **Done (All):** Issues revisadas e aprovadas do projeto todo.
+
+**Zube:**
+
+- Integrado ao GitHub, espelha automaticamente o estado das issues.
+- Permite acompanhamento de métricas, burndown charts e evolução do backlog sem manipulação manual.
+
+---
+
+### 2.4 Integração com GitHub (Código e Versionamento)
+
+- **Branches e commits** são nomeados com os IDs das issues:  
+  Ex.: `feat/issue-23-visualizar-horas`
+- **Pull Requests** vinculam alterações à issue original, garantindo rastreabilidade direta entre código e requisito.
+
+---
+
+### 2.5 Garantia de Rastreabilidade e Ciclicidade
+
+O processo garante:
+
+- **Rastreabilidade ponta a ponta:** Requisito → User Story → Task → Código.
+- **Validação contínua:** conferência via testes, code review e monitoramento em produção.
+- **Auditoria:** histórico completo de mudanças, justificativas e responsáveis.
+- **Ciclicidade:** feedback do monitoramento em produção alimenta novas User Stories ou ajustes nos requisitos existentes.
+
