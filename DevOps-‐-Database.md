@@ -1,108 +1,76 @@
-## Introdução
+# 1. Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro do ambiente DevOps da **Equipe Neo Horizon**.
-
-O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, seguindo o padrão de documentação definido no GitWiki.
-
-<a id="secao1"></a>
-
-### 1º Seção: **DevOps**
-
-**Foco:** Conceitos, objetivos e planejamento de processos DevOps.
-
-Esta seção aborda **o que é DevOps, sua importância e como será aplicado no projeto**, sem detalhar implementações técnicas.
-
-#### Divisão da Página:
-
-1. **Visão Geral**
-
-   * **Objetivo:** Explicar o conceito da prática de DevOps e suas qualidades (ex.: CI/CD, IaC, Testes Automatizados).
-   * **Relevância para o projeto:** Benefícios, desafios e cuidados gerais para aplicação do DevOps.
-
----
+Este documento apresenta a função de Database no ambiente DevOps da Equipe Neo Horizon, assegurando consistência, clareza e facilidade de manutenção das estruturas do Data Warehouse (DW). O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, em conformidade com o padrão de documentação definido no GitWiki.
 
 <a id="secao2"></a>
 
-### 2º Seção: **Produto**
+# 2º Seção: **DevOps**
 
-**Foco:** Descrição do problema e da solução proposta, visão geral do produto e benefícios.
+## 2.1 **Visão Geral**  
+   O DevOps deste projeto foi concebido para garantir controle das mudanças, padronização e integração estável do Data Warehouse (DW).  
+   
+###  **Conceito aplicado**  
+  - **Controle de versões do DW**: As modificações realizadas nas estruturas do DW são registradas manualmente, permitindo rastreabilidade e acompanhamento da evolução ao longo do tempo.
 
-#### Páginas da Seção:
+  - **Integração e compatibilidade**: A documentação das versões assegura que o DW permaneça alinhado com os demais sistemas — front-end, back-end e fluxos de ETL — evitando conflitos e garantindo consistência no ambiente.
 
-1. **Solução do Produto**
+### **Objetivo**
+Controlar as mudanças no DW com precisão, permitindo reversão, rastreabilidade e auditoria de versões, sem comprometer outros componentes da aplicação.
 
-   * **Visão geral do problema e solução encontrada**
+### **Implementação**
 
-     * **Contexto do Problema:** Cenário em que o problema ocorre e quem é afetado.
-     * **Problema:** Desafio enfrentado ou falha existente.
-     * **Objetivo da Solução:** O que o projeto pretende resolver.
-     * **Solução Proposta:** Resumo de tecnologias, arquitetura e diferenciais.
-     * **Benefícios Esperados:** Impactos positivos da solução (ex.: desempenho, redução de falhas).
+**Sprint 1:** Scripts aplicados manualmente, com gerenciamento via branches.  
+**Sprint 2:** -  
+**Sprint 3:** -
+
+### **Desafios e soluções:**
+
+- **Desafio:** - 
+  - **Solução:** -
+
+- **Desafio:** - 
+  - **Solução:** -
+
+### Justificativas
+
+...
+
+### Decisões de arquitetura
+...
 
 ---
 
 <a id="secao3"></a>
 
-### 3º Seção: **Desenvolvimento**
+## 3º Seção: **Produto**
 
-**Foco:** Regras do time, implementação técnica e detalhes de construção do produto.
+### Regras de Desenvolvimento
 
-#### Páginas da Seção:
+- Todas as alterações devem ser versionadas obrigatoriamente.
+- Utilizando uma convenção de nomes padronizada, como `v1.0.sql`.
 
-1. **Regras de Desenvolvimento**
+### Solução do Produto
 
-   * **Padrões de Código:** Convenções adotadas (ex.: commits, nomenclaturas).
-   * **Fluxo de Branches:**
+O Data Warehouse foi estruturado para consolidar informações de diversas origens do sistema, convertendo-as em modelos de análise mais eficientes, com foco no desempenho e na rastreabilidade.
 
-     ```
-      Feature1 --> Sprint1
-      Merge -> Feature2 --> Sprint1
-      Merge -> Feature3 --> Sprint1
-      Sprint1 -> Merge -> Main
-     ```
+### Diagrama de arquitetura e compatibilidades
 
-2. **Implementação DevOps**
+> Versão V1.0 | Data do deploy: 28/09/2025
 
-   * **O que foi feito:** Detalhes de scripts, arquivos `.yml` e infraestrutura.
-   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
-   * **Ferramentas:**
-
-     * Integração Contínua / CI: [ex.: Jenkins, GitHub Actions]
-     * Testes: [ex.: JUnit, Postman]
-     * Monitoramento / Métricas: [ex.: dashboards, BI, Jira]
-   * **Justificativas Técnicas:**
-
-     * [Explique a escolha das ferramentas e métodos]
-     * [Como cada escolha contribui para a qualidade, segurança e eficiência]
-
-3. **Entregas por Sprint**
-
-   * **Sprint 1 – MVP**
-
-     * US-01: [Funcionalidade]
-     * US-02: [Funcionalidade]
-
-   * **Sprint 2 – Melhorias e Novidades**
-
-     * US-03: [Funcionalidade]
-     * US-04: [Funcionalidade]
-
-   * **Sprint 3 – Correções e Monitoramento**
-
-     * US-05: [Funcionalidade]
-     * US-06: [Funcionalidade]
-
-4. **Plano de Escalabilidade**
-
-   * O ambiente deve atender à demanda inicial e ser flexível para evolução futura.
-   * Considerações para crescimento futuro devem ser definidas por função de cada integrante.
+* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/BancoModelagem.png">Diagrama Estrela</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/script_sql.txt">Script SQL</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/scripts_insert_sql.txt">Insert SQL</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5S/tree/sprint-1/docs/wireframe">Wireframe</a>
+* <a href="#">Front-end</a>
+* <a href="#">Back-end</a>
+* <a href="#">ETL</a>
 
 ---
 
-<a id="secao4"></a>
+<a id="secao3"></a>
 
-### 4º Seção: **Resultado**
+### 4º Seção: **Resultados**
 
-#### **Conclusão**
-
-Resumo do que foi aprendido com a implementação do DevOps, principais benefícios obtidos e próximos passos para evolução da prática.
+#### Resultados
+- 
+-
