@@ -9,23 +9,22 @@ Estabelecer boas práticas para a padronização de **commits** e **Merge Reques
 
 ### 1.1 Estrutura do Commit
 
-O padrão segue a estrutura: `<REF-US><tipo>(#ID-DA-ISSUE): <Mensagem>`
+O padrão segue a estrutura: `<tipo>(#ID-DA-ISSUE): <Mensagem>`
 
 **Exemplo simples**
 ```plaintext
-SCRUM-123<tipo>(#id-da-issue): Adiciona classe de exemplo
+<tipo>(#id-da-issue): Adiciona classe de exemplo
 ```
 
 **Exemplo completo**
 ```plaintext
-SCRUM-123<tipo>(#id-da-issue): Adiciona classe de exemplo
+<tipo>(#id-da-issue): Adiciona classe de exemplo
 - Adiciona método x para ação y
 - Adiciona método y para ação x
 ```
 
 ### 1.2 Diretrizes de Commit
 
-- Use sempre **letras maiúsculas** ao referenciar o ID da *User Story* (ex: **SCRUM-123**).
 - Use **linguagem no imperativo** no cabeçalho do *commit* (ex: "**Adiciona**", "**Corrige**").
 - Associe o *commit* a uma *issue* existente **(#id)**.
 - Faça **commits atômicos** (uma única alteração ou propósito por commit).
@@ -72,30 +71,7 @@ feat/99-Desenvelver-novo-metodo
 
 ---
 
-## 3. Pre-Commit
-
-### Objetivo
-Garantir que as mensagens de commit e alterações no código sigam os padrões definidos antes de serem enviadas ao repositório.
-
-### Requisitos
-- Git
-- Python
-- Pip
-
-### Instalação
-
-1. Instale o Pre-Commit via Pip:
-    ```bash
-    pip install pre-commit
-    ```
-2. Ative os hooks definidos no arquivo `.pre-commit-config.yaml` presente na raiz do projeto:
-    ```bash
-    pre-commit install --hook-type commit-msg
-    ```
-
----
-
-## 4. Revisão de Código (Code Review)
+## 3. Revisão de Código (Code Review)
 
 ### Objetivo
 Garantir a qualidade do código através de revisões colaborativas e feedback construtivo.
@@ -103,7 +79,7 @@ Garantir a qualidade do código através de revisões colaborativas e feedback c
 ### Exemplo de Pull Request
 
 ```plaintext
-SCRUM-123-fix(login): Corrige bug de validação de email
+feat/99-Desenvelver-novo-metodo #01
 ```
 
 ### Checklist obrigatório
@@ -122,7 +98,7 @@ SCRUM-123-fix(login): Corrige bug de validação de email
 
 ---
 
-## 5. Definition of Done (DoD)
+## 4. Definition of Done (DoD)
 
 ### Objetivo
 Definir os critérios que devem ser atendidos para considerar uma tarefa concluída.
@@ -139,7 +115,7 @@ Definir os critérios que devem ser atendidos para considerar uma tarefa conclu�
 
 ---
 
-## 6. Definition of Ready (DoR)
+## 5. Definition of Ready (DoR)
 
 ### Objetivo
 Definir os critérios que devem ser atendidos para considerar uma tarefa pronta para ser trabalhada.
