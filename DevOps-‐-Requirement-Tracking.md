@@ -29,8 +29,6 @@ Esses requisitos são:
 - **Validados e priorizados** pelo Product Owner, garantindo foco nas funcionalidades de maior valor.
 - **Documentados** em repositório próprio, detalhando a descrição do requisito, stakeholders impactados e justificativas de negócio.
 
-🔗 Documento público: [Especificação de Requisitos](https://quantumbitbr.github.io/API_5SEM/#/)
-
 ---
 
 ### 2.2 Conversão de Requisitos em Itens de Backlog
