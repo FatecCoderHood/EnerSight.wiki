@@ -69,8 +69,8 @@ O Data Warehouse foi estruturado para consolidar informações de diversas orige
 
 <a id="secao3"></a>
 
-### 4º Seção: **Resultados**
+## 4º Seção: **Resultados**
 
-#### Resultados
+### Resultados
 - 
 -
