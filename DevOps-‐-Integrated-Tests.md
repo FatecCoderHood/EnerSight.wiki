@@ -1,12 +1,20 @@
-## Introdução
+# Introdução
 
 Este documento descreve a função **Testes de Integração (Integrated Tests)** dentro do ambiente DevOps da **Equipe Neo Horizon**.
 
-O objetivo é validar a comunicação entre os diferentes módulos do sistema, garantindo que o Frontend e o Backend funcionem corretamente em conjunto. Diferente dos testes unitários, que verificam funções isoladas, aqui o foco é assegurar que as camadas de aplicação, banco de dados e APIs entreguem a experiência esperada para o usuário final.
+O objetivo de tais testes é validar a comunicação entre os diferentes módulos do sistema, garantindo que o Frontend e o Backend funcionem corretamente em conjunto. Diferente dos testes unitários, que verificam funções isoladas, aqui o foco é assegurar que as camadas de aplicação, banco de dados e APIs entreguem a experiência esperada para o usuário final.
+
+### Objetivos
+
+* Verificar a correta comunicação entre Frontend e Backend;
+* Garantir que os endpoints REST do backend sejam consumidos de forma adequada pelo frontend;
+* Validar fluxos completos de uso: autenticação, consulta de dados, registros e atualizações;
+* Antecipar falhas em integrações de serviços, reduzindo retrabalho;
+* Manter consistência e estabilidade no pipeline DevOps (CI/CD).
 
 <a id="secao1"></a>
 
-### 1º Seção: **DevOps**
+## 1º Seção: **DevOps**
 
 **Foco:** Conceitos, objetivos e planejamento de processos DevOps.
 
