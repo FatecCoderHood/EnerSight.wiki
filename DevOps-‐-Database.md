@@ -4,7 +4,7 @@ Este documento apresenta a função de Database no ambiente DevOps da Equipe Neo
 
 <a id="secao2"></a>
 
-# 2º Seção: **DevOps**
+# 2. Seção: **DevOps**
 
 ## 2.1 **Visão Geral**  
    O DevOps deste projeto foi concebido para garantir controle das mudanças, padronização e integração estável do Data Warehouse (DW).  
@@ -42,7 +42,7 @@ Controlar as mudanças no DW com precisão, permitindo reversão, rastreabilidad
 
 <a id="secao3"></a>
 
-## 3º Seção: **Produto**
+# 3. Seção: **Produto**
 
 ### Regras de Desenvolvimento
 
@@ -68,6 +68,6 @@ O Data Warehouse foi estruturado para consolidar informações de diversas orige
 
 <a id="secao3"></a>
 
-## 4º Seção: **Resultados**
+# 4. Seção: **Resultados**
 
 ### Resultados
