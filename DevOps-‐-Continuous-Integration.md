@@ -1,108 +1,46 @@
-## Introdução
+# Continuous Integration (CI)
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro do ambiente DevOps da **Equipe Neo Horizon**.
+---
 
-O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, seguindo o padrão de documentação definido no GitWiki.
+## 1. Introdução
+
+Este documento descreve a função Continuous Integration dentro do ambiente DevOps da Equipe Neo Horizon.
+
+O objetivo é detalhar práticas, atividades e ferramentas utilizadas, assegurando um ambiente de fluxo estável de commits para produção.
+
+No contexto do DevOps, a Integração Contínua permite um fluxo de trabalho contínuo desde a montagem do ambiente de desenvolvimento até o deploy da aplicação para o ambiente produtivo.
 
 <a id="secao1"></a>
 
-### 1º Seção: **DevOps**
+### Definição de Conceitos e Benefícios do CI
 
-**Foco:** Conceitos, objetivos e planejamento de processos DevOps.
+Continuous Integration (CI), ou Integração Contínua em português, é uma prática de desenvolvimento de software onde cada membro da equipe é capaz de facilmente subir alterações no código diariamente para o ambiente de produção.
 
-Esta seção aborda **o que é DevOps, sua importância e como será aplicado no projeto**, sem detalhar implementações técnicas.
-
-#### Divisão da Página:
-
-1. **Visão Geral**
-
-   * **Objetivo:** Explicar o conceito da prática de DevOps e suas qualidades (ex.: CI/CD, IaC, Testes Automatizados).
-   * **Relevância para o projeto:** Benefícios, desafios e cuidados gerais para aplicação do DevOps.
+A prática de Continuous Integration permite os seguintes benefícios, sendo de extrema importância para o projeto:
+- Redução do risco de atraso de entregas
+- Redução do esforço necessário para integrar as atualizações de cada membro
+- Facilitar a manutenção do código
+- Facilitar o desenvolvimento de novas features.
 
 ---
 
 <a id="secao2"></a>
 
-### 2º Seção: **Produto**
+## 2. Exemplos de Boas Práticas de CI
 
-**Foco:** Descrição do problema e da solução proposta, visão geral do produto e benefícios.
+### 2.1 Construção de Pipelines
 
-#### Páginas da Seção:
+#### Automatização de Build
 
-1. **Solução do Produto**
+O desenvolvedor não deve precisar digitar comandos específicos ou realizar operações pontuais e repetitivas
 
-   * **Visão geral do problema e solução encontrada**
+Requisitos:
 
-     * **Contexto do Problema:** Cenário em que o problema ocorre e quem é afetado.
-     * **Problema:** Desafio enfrentado ou falha existente.
-     * **Objetivo da Solução:** O que o projeto pretende resolver.
-     * **Solução Proposta:** Resumo de tecnologias, arquitetura e diferenciais.
-     * **Benefícios Esperados:** Impactos positivos da solução (ex.: desempenho, redução de falhas).
+- Ter instruções de build salvas dentro do repositório
+- Build automatizado deve conter as seguintes 'tasks':
+  - Compilação do código
+  - Execução de testes (depende da task de compilação)
 
----
+#### Testes Unitários
 
-<a id="secao3"></a>
-
-### 3º Seção: **Desenvolvimento**
-
-**Foco:** Regras do time, implementação técnica e detalhes de construção do produto.
-
-#### Páginas da Seção:
-
-1. **Regras de Desenvolvimento**
-
-   * **Padrões de Código:** Convenções adotadas (ex.: commits, nomenclaturas).
-   * **Fluxo de Branches:**
-
-     ```
-      Feature1 --> Sprint1
-      Merge -> Feature2 --> Sprint1
-      Merge -> Feature3 --> Sprint1
-      Sprint1 -> Merge -> Main
-     ```
-
-2. **Implementação DevOps**
-
-   * **O que foi feito:** Detalhes de scripts, arquivos `.yml` e infraestrutura.
-   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
-   * **Ferramentas:**
-
-     * Integração Contínua / CI: [ex.: Jenkins, GitHub Actions]
-     * Testes: [ex.: JUnit, Postman]
-     * Monitoramento / Métricas: [ex.: dashboards, BI, Jira]
-   * **Justificativas Técnicas:**
-
-     * [Explique a escolha das ferramentas e métodos]
-     * [Como cada escolha contribui para a qualidade, segurança e eficiência]
-
-3. **Entregas por Sprint**
-
-   * **Sprint 1 – MVP**
-
-     * US-01: [Funcionalidade]
-     * US-02: [Funcionalidade]
-
-   * **Sprint 2 – Melhorias e Novidades**
-
-     * US-03: [Funcionalidade]
-     * US-04: [Funcionalidade]
-
-   * **Sprint 3 – Correções e Monitoramento**
-
-     * US-05: [Funcionalidade]
-     * US-06: [Funcionalidade]
-
-4. **Plano de Escalabilidade**
-
-   * O ambiente deve atender à demanda inicial e ser flexível para evolução futura.
-   * Considerações para crescimento futuro devem ser definidas por função de cada integrante.
-
----
-
-<a id="secao4"></a>
-
-### 4º Seção: **Resultado**
-
-#### **Conclusão**
-
-Resumo do que foi aprendido com a implementação do DevOps, principais benefícios obtidos e próximos passos para evolução da prática.
+Pré-requisito essencial de Integração Contínua. A criação de Testes Unitários garante um maior grau de confiabilidade ao realizar alterações no código do projeto. Exemplos incluem Junit e Xunit.
