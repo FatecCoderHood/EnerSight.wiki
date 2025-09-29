@@ -1,8 +1,8 @@
 ## Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro do ambiente DevOps da **Equipe Neo Horizon**.
+Este documento descreve a função **Testes de Integração (Integrated Tests)** dentro do ambiente DevOps da **Equipe Neo Horizon**.
 
-O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, seguindo o padrão de documentação definido no GitWiki.
+O objetivo é validar a comunicação entre os diferentes módulos do sistema, garantindo que o Frontend e o Backend funcionem corretamente em conjunto. Diferente dos testes unitários, que verificam funções isoladas, aqui o foco é assegurar que as camadas de aplicação, banco de dados e APIs entreguem a experiência esperada para o usuário final.
 
 <a id="secao1"></a>
 
