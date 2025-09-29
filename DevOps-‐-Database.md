@@ -57,13 +57,12 @@ O Data Warehouse foi estruturado para consolidar informações de diversas orige
 
 > Versão V1.0 | Data do deploy: 28/09/2025
 
-* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/BancoModelagem.png">Diagrama Estrela</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/Data%20Warehouse/V1.0/BancoModelagem.png">Diagrama Estrela</a>
 * <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/script_sql.txt">Script SQL</a>
-* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/scripts_insert_sql.txt">Insert SQL</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/Data%20Warehouse/V1.0/script_tabelas.txt">Insert SQL</a>
 * <a href="https://github.com/FatecNeoHorizon/API_5S/tree/sprint-1/docs/wireframe">Wireframe</a>
-* <a href="#">Front-end</a>
-* <a href="#">Back-end</a>
-* <a href="#">ETL</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5SEM_FRONTEND/tree/sprint-1">Front-end</a>
+* <a href="https://github.com/FatecNeoHorizon/API_5SEM_BACKEND/tree/sprint-1">Back-end</a>
 
 ---
 
@@ -72,5 +71,3 @@ O Data Warehouse foi estruturado para consolidar informações de diversas orige
 ## 4º Seção: **Resultados**
 
 ### Resultados
-- 
--
