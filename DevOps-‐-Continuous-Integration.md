@@ -44,3 +44,5 @@ Requisitos:
 #### Testes Unitários
 
 Pré-requisito essencial de Integração Contínua. A criação de Testes Unitários garante um maior grau de confiabilidade ao realizar alterações no código do projeto. Exemplos incluem Junit e Xunit.
+
+#### Deploy Automatizado
