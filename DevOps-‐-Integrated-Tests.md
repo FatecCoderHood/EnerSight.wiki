@@ -1,116 +1,57 @@
-# Introdução
+# Testes de Integração (Integrated Tests)
 
-Este documento descreve a função **Testes de Integração (Integrated Tests)** dentro do ambiente DevOps da **Equipe Neo Horizon**.
+<a id="topico1"></a>
+## 1. Introdução 
 
-O objetivo de tais testes é validar a comunicação entre os diferentes módulos do sistema, garantindo que o Frontend e o Backend funcionem corretamente em conjunto. Diferente dos testes unitários, que verificam funções isoladas, aqui o foco é assegurar que as camadas de aplicação, banco de dados e APIs entreguem a experiência esperada para o usuário final.
+O objetivo de tais testes é validar a comunicação entre os diferentes módulos do sistema, garantindo que todas as partes do projeto funcionem em harmonia. Diferente dos testes unitários, que verificam funções isoladas, o foco dos testes integrados é assegurar que haja coerência, compatibilidade e troca adequada de dados entre as partes que compõem a aplicação, entregando assim uma experiência ideal para o usuário final.
 
-### Objetivos
+No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Backend em Spring Boot e Front-end em React), os testes de integração são essenciais para garantir que o fluxo de dados ocorra sem inconsistências: desde a extração e transformação de informações no ETL, passando pelo armazenamento e exposição via API, até a exibição dos resultados na interface do usuário
 
-* Verificar a correta comunicação entre Frontend e Backend;
+### Objetivos:
+
+* Verificar a correta comunicação entre Frontend, Backend e sistema ETL; 
 * Garantir que os endpoints REST do backend sejam consumidos de forma adequada pelo frontend;
-* Validar fluxos completos de uso: autenticação, consulta de dados, registros e atualizações;
+* Validar fluxos completos de extração, transformação e carregamento de dados;
 * Antecipar falhas em integrações de serviços, reduzindo retrabalho;
 * Manter consistência e estabilidade no pipeline DevOps (CI/CD).
 
-<a id="secao1"></a>
+<a id="topico2"></a>
 
-## 1º Seção: **DevOps**
+## 2. Aplicação no Projeto
 
-**Foco:** Conceitos, objetivos e planejamento de processos DevOps.
+Os testes de integração seguirão a modalidade _Sandwich_, que combina as abordagens _bottom-up_ e _top-down_ para validar progressivamente a comunicação entre as camadas do sistema. Essa estrutura permite localizar falhas com maior precisão e garantir a confiabilidade do fluxo completo de dados. Será aplicado em três etapas: camada inferior (ETL em Python e salvamento no banco de dados), intermediária (Backend em Spring boot) e Superior (Frontend em React)
 
-Esta seção aborda **o que é DevOps, sua importância e como será aplicado no projeto**, sem detalhar implementações técnicas.
+### Detalhes:
 
-#### Divisão da Página:
+- **Ambiente de testes isolado**: usar banco H2 para o back-end e dados mockados no front-end.
+- **Cobertura mínima obrigatória**: 40% de cobertura de código.
+- Relatórios de cobertura e logs detalhados, integrados ao pipeline DevOps.
 
-1. **Visão Geral**
+## 2.1. Camadas:
 
-   * **Objetivo:** Explicar o conceito da prática de DevOps e suas qualidades (ex.: CI/CD, IaC, Testes Automatizados).
-   * **Relevância para o projeto:** Benefícios, desafios e cuidados gerais para aplicação do DevOps.
+### A) Camada Inferior – ETL e Banco de Dados
 
----
+- Objetivo: Validar o fluxo de dados desde a extração até o armazenamento.
+- Ferramentas: pytest, dados mockados e banco local de testes.
+- Descrição: Testes verificarão se o ETL executa corretamente as etapas de extração, transformação e carga, mantendo a integridade dos dados e a consistência dos tipos e formatos.
 
-<a id="secao2"></a>
+### B) Camada Intermediária – Back-end (Spring Boot)
 
-### 2º Seção: **Produto**
+- Objetivo: Assegurar a integração entre repositórios, serviços e controladores.
+- Ferramentas: JUnit 5, Spring Boot Test e banco de dados em memória H2.
+- Descrição: A aplicação será testada em contexto real, com injeção de dependências e requisições HTTP simuladas. O uso do H2 garante isolamento e performance, permitindo verificar respostas, persistência e conformidade com o contrato Swagger/OpenAPI.
 
-**Foco:** Descrição do problema e da solução proposta, visão geral do produto e benefícios.
+### C) Camada Superior – Front-end (React)
 
-#### Páginas da Seção:
+- Objetivo: Confirmar o consumo e a exibição correta dos dados da API.
+- Ferramentas: Jest, React Testing Library e Mock Service Worker (MSW).
+- Descrição: Os testes validarão a integração dos componentes com a API, simulando respostas e verificando se os dados são renderizados corretamente, além de testar o comportamento em casos de erro ou carregamento.
 
-1. **Solução do Produto**
+<a id="topico3"></a>
 
-   * **Visão geral do problema e solução encontrada**
-
-     * **Contexto do Problema:** Cenário em que o problema ocorre e quem é afetado.
-     * **Problema:** Desafio enfrentado ou falha existente.
-     * **Objetivo da Solução:** O que o projeto pretende resolver.
-     * **Solução Proposta:** Resumo de tecnologias, arquitetura e diferenciais.
-     * **Benefícios Esperados:** Impactos positivos da solução (ex.: desempenho, redução de falhas).
-
----
-
-<a id="secao3"></a>
-
-### 3º Seção: **Desenvolvimento**
-
-**Foco:** Regras do time, implementação técnica e detalhes de construção do produto.
-
-#### Páginas da Seção:
-
-1. **Regras de Desenvolvimento**
-
-   * **Padrões de Código:** Convenções adotadas (ex.: commits, nomenclaturas).
-   * **Fluxo de Branches:**
-
-     ```
-      Feature1 --> Sprint1
-      Merge -> Feature2 --> Sprint1
-      Merge -> Feature3 --> Sprint1
-      Sprint1 -> Merge -> Main
-     ```
-
-2. **Implementação DevOps**
-
-   * **O que foi feito:** Detalhes de scripts, arquivos `.yml` e infraestrutura.
-   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
-   * **Ferramentas:**
-
-     * Integração Contínua / CI: [ex.: Jenkins, GitHub Actions]
-     * Testes: [ex.: JUnit, Postman]
-     * Monitoramento / Métricas: [ex.: dashboards, BI, Jira]
-   * **Justificativas Técnicas:**
-
-     * [Explique a escolha das ferramentas e métodos]
-     * [Como cada escolha contribui para a qualidade, segurança e eficiência]
-
-3. **Entregas por Sprint**
-
-   * **Sprint 1 – MVP**
-
-     * US-01: [Funcionalidade]
-     * US-02: [Funcionalidade]
-
-   * **Sprint 2 – Melhorias e Novidades**
-
-     * US-03: [Funcionalidade]
-     * US-04: [Funcionalidade]
-
-   * **Sprint 3 – Correções e Monitoramento**
-
-     * US-05: [Funcionalidade]
-     * US-06: [Funcionalidade]
-
-4. **Plano de Escalabilidade**
-
-   * O ambiente deve atender à demanda inicial e ser flexível para evolução futura.
-   * Considerações para crescimento futuro devem ser definidas por função de cada integrante.
-
----
-
-<a id="secao4"></a>
-
-### 4º Seção: **Resultado**
-
-#### **Conclusão**
-
-Resumo do que foi aprendido com a implementação do DevOps, principais benefícios obtidos e próximos passos para evolução da prática.
+## 3. Tecnologias Utilizadas:
+- __JUnit 5__
+- __Spring Boot Test__ 
+- __Banco de Dados H2__
+- __pytest__
+- __Jest__
