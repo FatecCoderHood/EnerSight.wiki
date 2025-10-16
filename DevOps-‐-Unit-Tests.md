@@ -1,108 +1,45 @@
+# Testes Unitários
+
 ## Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro do ambiente DevOps da **Equipe Neo Horizon**.
+Teste unitário é uma prática de DevOps que testa **unidades de código**, pondo-as à prova através de mocks e simulações e validando se houve retorno do resultado esperado. Seu objetivo é garantir qualidade e consistência da aplicação e facilitar futuras manuteções. 
 
-O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, seguindo o padrão de documentação definido no GitWiki.
+## Metas do Testes Unitários no Projeto
 
-<a id="secao1"></a>
+Estamos realizando o monitoramento de nossa aplicação através do SonarCloud e uma das nossas metas diretas de nosso Quality Gate sendo atendida pelo Teste Unitário é garantir ao final da aplicação **cobertura de código >=40%**
 
-### 1º Seção: **DevOps**
 
-**Foco:** Conceitos, objetivos e planejamento de processos DevOps.
+## Aplicação do Teste Unitário
 
-Esta seção aborda **o que é DevOps, sua importância e como será aplicado no projeto**, sem detalhar implementações técnicas.
+Em nosso projeto a unidade testada é a **classe**. Seu processo de aplicação se dará da seguinte forma:
 
-#### Divisão da Página:
+### 1. Criação dos casos teste pelo desenvolvedor 
 
-1. **Visão Geral**
+Desenvolvedor isolará classes e testará comportamento esperando seguindo as seguintes práticas 
 
-   * **Objetivo:** Explicar o conceito da prática de DevOps e suas qualidades (ex.: CI/CD, IaC, Testes Automatizados).
-   * **Relevância para o projeto:** Benefícios, desafios e cuidados gerais para aplicação do DevOps.
+**Given** - (Dado que): o contexto inicial <br>
+**When**  - (Quando): o método ou ação é executado <br>
+**Then**  - (Então): verificamos o resultado esperado <br>
 
----
+### 2. Verificação de Cobertura e Qualidade
+Através da integração com SonarCloud, será analisada a cobertura do código pelos testes criados. 
 
-<a id="secao2"></a>
+### 3. Revisão de Pull Request
+O responsável pela revisão da tarefa fará a análise do cenário testado e retornará ao desenvolvedor se está aprovada e apta para merge ou se há necessidade de correção ou refatoração.
 
-### 2º Seção: **Produto**
 
-**Foco:** Descrição do problema e da solução proposta, visão geral do produto e benefícios.
+## Ferramentas Back-End (Java Spring Boot)
 
-#### Páginas da Seção:
+<!-- No back-end, os testes unitários validam **regras de negócio, serviços e controladores** de forma isolada.  
+Eles não dependem do banco real, usando **mocks** e **stubs**.
+ -->
+- **JUnit 5** → framework base.  
+- **Mockito** → criação de mocks para dependências.  
+- **Spring Test** → suporte para testes de controllers e contexto Spring.  
 
-1. **Solução do Produto**
+## Ferramentas Front-End (React)
 
-   * **Visão geral do problema e solução encontrada**
+<!-- No front-end, os testes unitários validam **componentes, hooks e funções utilitárias**.  
+Eles asseguram que a interface e a lógica do cliente funcionem conforme esperado. -->
 
-     * **Contexto do Problema:** Cenário em que o problema ocorre e quem é afetado.
-     * **Problema:** Desafio enfrentado ou falha existente.
-     * **Objetivo da Solução:** O que o projeto pretende resolver.
-     * **Solução Proposta:** Resumo de tecnologias, arquitetura e diferenciais.
-     * **Benefícios Esperados:** Impactos positivos da solução (ex.: desempenho, redução de falhas).
-
----
-
-<a id="secao3"></a>
-
-### 3º Seção: **Desenvolvimento**
-
-**Foco:** Regras do time, implementação técnica e detalhes de construção do produto.
-
-#### Páginas da Seção:
-
-1. **Regras de Desenvolvimento**
-
-   * **Padrões de Código:** Convenções adotadas (ex.: commits, nomenclaturas).
-   * **Fluxo de Branches:**
-
-     ```
-      Feature1 --> Sprint1
-      Merge -> Feature2 --> Sprint1
-      Merge -> Feature3 --> Sprint1
-      Sprint1 -> Merge -> Main
-     ```
-
-2. **Implementação DevOps**
-
-   * **O que foi feito:** Detalhes de scripts, arquivos `.yml` e infraestrutura.
-   * **Desafios e soluções:** Problemas enfrentados e como foram resolvidos.
-   * **Ferramentas:**
-
-     * Integração Contínua / CI: [ex.: Jenkins, GitHub Actions]
-     * Testes: [ex.: JUnit, Postman]
-     * Monitoramento / Métricas: [ex.: dashboards, BI, Jira]
-   * **Justificativas Técnicas:**
-
-     * [Explique a escolha das ferramentas e métodos]
-     * [Como cada escolha contribui para a qualidade, segurança e eficiência]
-
-3. **Entregas por Sprint**
-
-   * **Sprint 1 – MVP**
-
-     * US-01: [Funcionalidade]
-     * US-02: [Funcionalidade]
-
-   * **Sprint 2 – Melhorias e Novidades**
-
-     * US-03: [Funcionalidade]
-     * US-04: [Funcionalidade]
-
-   * **Sprint 3 – Correções e Monitoramento**
-
-     * US-05: [Funcionalidade]
-     * US-06: [Funcionalidade]
-
-4. **Plano de Escalabilidade**
-
-   * O ambiente deve atender à demanda inicial e ser flexível para evolução futura.
-   * Considerações para crescimento futuro devem ser definidas por função de cada integrante.
-
----
-
-<a id="secao4"></a>
-
-### 4º Seção: **Resultado**
-
-#### **Conclusão**
-
-Resumo do que foi aprendido com a implementação do DevOps, principais benefícios obtidos e próximos passos para evolução da prática.
+- **Jest** → executor de testes.  
