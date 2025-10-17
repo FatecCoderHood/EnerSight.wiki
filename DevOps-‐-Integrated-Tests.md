@@ -19,7 +19,13 @@ No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Ba
 
 ## 2. Aplicação no Projeto
 
-Os testes de integração seguirão a modalidade _Sandwich_, que combina as abordagens _bottom-up_ e _top-down_ para validar progressivamente a comunicação entre as camadas do sistema. Essa estrutura permite localizar falhas com maior precisão e garantir a confiabilidade do fluxo completo de dados. Será aplicado em três etapas: camada inferior (ETL em Python e salvamento no banco de dados), intermediária (Backend em Spring boot) e Superior (Frontend em React)
+Os testes de integração seguirão a modalidade _Sandwich_, que combina as abordagens _bottom-up_ e _top-down_ para validar progressivamente a comunicação entre as camadas do sistema. Essa estrutura permite localizar falhas com maior precisão e garantir a confiabilidade do fluxo completo de dados. Será aplicado em três etapas: camada inferior (ETL em Python e salvamento no banco de dados), intermediária (Backend em Spring boot) e Superior (Frontend em React). 
+
+### Etapas:
+
+- Criação dos testes pelo desenvolvedor da unidade (classe);
+- Avaliação do teste pelo QA para assegurar a boa qualidade do teste;
+- Analise, durante o pull review, dos testes criados, executando-os para assegurar a integração correta das partes.
 
 ### Detalhes:
 
