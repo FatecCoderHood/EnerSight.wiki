@@ -39,7 +39,7 @@ Os testes de integração seguirão a modalidade _Sandwich_, que combina as abor
 
 - Objetivo: Assegurar a integração entre repositórios, serviços e controladores.
 - Ferramentas: JUnit 5, Spring Boot Test e banco de dados em memória H2.
-- Descrição: A aplicação será testada em contexto real, com injeção de dependências e requisições HTTP simuladas. O uso do H2 garante isolamento e performance, permitindo verificar respostas, persistência e conformidade com o contrato Swagger/OpenAPI.
+- Descrição: A aplicação será testada utilizando o banco de dados H2, com injeção de dependências e requisições HTTP simuladas. Seu uso permite um isolamento do ambiente de testes, verificando se há a correta persistência dos dados.
 
 ### C) Camada Superior – Front-end (React)
 
