@@ -1,77 +1,88 @@
-# 🔍 Processo de DevOps voltado à Etapa de QA
+# Testes de Qualidade (QA)
 
-## 🎯 Objetivo
-Definir o processo de DevOps aplicado à etapa de **Quality Assurance (QA)**, garantindo integração contínua, validação automatizada e padronização das entregas antes da liberação para o ambiente de produção.
+<a id="topico1"></a>
 
----
+## 1. Introdução
 
-## 🧩 Fluxo de QA
+O objetivo dos testes de QA é garantir que o sistema esteja em conformidade com os critérios de qualidade, evitando falhas críticas antes do deploy em produção. Diferente dos testes de integração ou unitários, o foco do QA é validar o **comportamento do sistema como um todo**, incluindo performance, segurança, conformidade com padrões de código e usabilidade.
 
-1. **Commit e Push do Código**
-   - O desenvolvedor realiza o commit e o push para o repositório principal.
-   - O pipeline de CI é acionado automaticamente.
+No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Backend em Spring Boot e Front-end em React), o QA assegura que:
 
-2. **Build e Testes Automatizados**
-   - O sistema executa a build do projeto.
-   - São rodados testes automatizados (unitários, integração e/ou E2E, conforme aplicável).
+* As funcionalidades estão consistentes e sem regressões;
+* O código segue padrões de qualidade (legibilidade, manutenção e segurança);
+* O deploy no ambiente de QA seja estável antes da liberação em produção.
 
-3. **Deploy Automático em Ambiente de QA**
-   - O build aprovado é implantado automaticamente no ambiente de QA.
-   - Logs e métricas são gerados e armazenados para auditoria e rastreabilidade.
+### Objetivos:
 
-4. **Validação de QA**
-   - O time de QA executa testes manuais e/ou automatizados complementares.
-   - Verificações incluem performance, usabilidade e integridade dos dados.
+* Detectar e corrigir erros antes que cheguem ao usuário final;
+* Validar padrões de código e boas práticas via ferramentas de análise estática;
+* Assegurar cobertura mínima de testes e execução correta de pipelines CI/CD;
+* Integrar relatórios de qualidade com dashboards de monitoramento.
 
-5. **Feedback e Correções**
-   - Caso sejam encontrados erros, o build é rejeitado e retornado ao time de desenvolvimento.
-   - Em caso de aprovação, o build é marcado como “Aprovado para Produção”.
+<a id="topico2"></a>
 
----
+## 2. Aplicação no Projeto
 
-## ✅ Critérios de Aprovação
+Os testes de QA serão aplicados em **três frentes principais**: análise estática de código, execução de testes automatizados/manuais e validação de performance e segurança.
 
-Um build será **aprovado** se atender aos seguintes requisitos:
-- Todos os testes automatizados foram executados com sucesso.
-- Não há falhas críticas ou bloqueantes identificadas em QA.
-- Todos os critérios de aceitação definidos para a release foram cumpridos.
-- A documentação de testes e logs foi gerada corretamente.
+### Etapas:
 
----
+* Execução de análise estática de código com **SonarQube / Sonar Scanner**;
+* Execução de testes automatizados (unitários e integração) via CI/CD;
+* Testes manuais exploratórios e de usabilidade realizados pelo QA;
+* Testes de performance e segurança em ambiente controlado.
 
-## ❌ Critérios de Rejeição
+### Detalhes:
 
-Um build será **rejeitado** se:
-- Qualquer teste automatizado falhar.
-- Existirem falhas críticas não resolvidas.
-- Houver inconsistência entre o ambiente de QA e o esperado para produção.
-- O deploy gerar erros de configuração, compilação ou performance.
+* **Ambiente isolado de QA**: usar banco H2 para backend e dados mockados para frontend e ETL;
+* **Cobertura mínima obrigatória**: 40% de cobertura de código;
+* Relatórios detalhados e logs integrados ao pipeline CI/CD.
 
----
+<a id="topico3"></a>
 
-## 🧠 Responsabilidades
+## 3. Camadas e Ferramentas
 
-| Função | Responsabilidades |
-|--------|--------------------|
-| **Desenvolvedor** | Corrigir erros apontados em QA, garantir cobertura de testes e versionamento correto do código. |
-| **QA** | Executar validações manuais e automatizadas, registrar evidências e definir aprovação/rejeição do build. |
-| **Scrum Master** | Garantir que o processo esteja sendo seguido e que o fluxo de QA esteja integrado ao pipeline de CI/CD. |
+### A) Camada inferior – ETL e Banco de Dados
 
----
+* **Objetivo**: Validar a execução correta do fluxo de dados desde a extração até o armazenamento.
+* **Ferramentas**: pytest, dados mockados, banco de testes H2.
+* **Descrição**: Testes verificam se o ETL mantém a integridade dos dados e consistência dos tipos e formatos.
 
-## ⚙️ Integração com o CI/CD
+### B) Camada intermediária – Backend (Spring Boot)
 
-- O processo de QA é acionado automaticamente após o build.
-- O pipeline valida o código com testes automatizados antes do deploy.
-- A liberação para produção depende da aprovação formal do QA no pipeline.
-- Logs, métricas e relatórios de teste ficam armazenados para auditoria.
+* **Objetivo**: Garantir a integração correta entre repositórios, serviços e controladores.
+* **Ferramentas**: JUnit 5, Spring Boot Test, H2 Database.
+* **Descrição**: Testes simulam requisições HTTP e verificam persistência de dados, execução de serviços e chamadas entre camadas, isolando o ambiente de produção.
 
----
+### C) Camada superior – Frontend (React)
 
-## 📘 Status do Processo
+* **Objetivo**: Confirmar o consumo correto da API e exibição de dados.
+* **Ferramentas**: Jest, React Testing Library, Mock Service Worker (MSW).
+* **Descrição**: Testes validam a renderização correta de dados, tratamento de erros e comportamento em fluxos de carregamento.
 
-- ✅ Processo de QA **definido, validado e documentado**.  
-- ✅ Critérios de aprovação e rejeição **claros e alinhados com o time de QA**.  
-- ✅ Processo **pronto para implementação** no pipeline de CI/CD.
+### D) Análise estática
 
----
+* **Objetivo**: Detectar bugs, code smells e vulnerabilidades antes do deploy.
+* **Ferramentas**: SonarQube / Sonar Scanner.
+* **Descrição**: Scanner de código integrado ao CI/CD, gerando relatórios de cobertura de testes, complexidade, duplicação e problemas de segurança.
+
+### E) Performance e segurança
+
+* **Objetivo**: Garantir que o sistema suporte a carga esperada e esteja seguro contra vulnerabilidades.
+* **Ferramentas**: Apache JMeter (performance), OWASP ZAP (segurança).
+* **Descrição**: Testes simulam usuários reais, verificando tempos de resposta, estabilidade sob carga e exposição a ataques comuns.
+
+<a id="topico4"></a>
+
+## 4. Tecnologias Utilizadas
+
+* **SonarQube / Sonar Scanner**
+* **JUnit 5**
+* **Spring Boot Test**
+* **Banco de Dados H2**
+* **pytest**
+* **Jest**
+* **React Testing Library**
+* **Mock Service Worker (MSW)**
+* **Apache JMeter**
+* **OWASP ZAP**
