@@ -86,3 +86,27 @@ Os testes de QA serão aplicados em **três frentes principais**: análise está
 * **Mock Service Worker (MSW)**
 * **Apache JMeter**
 * **OWASP ZAP**
+
+## 5. Casos de Teste (CTs) e Documentação
+
+Os Casos de Teste (CTs) são essenciais para garantir que cada funcionalidade do sistema seja validada de forma consistente e repetível.
+
+### Estrutura dos Casos de Teste
+
+Cada CT deve conter:
+
+* **Título claro e objetivo:** descrevendo a funcionalidade ou comportamento testado.
+* **Pré-condições:** estado necessário do sistema ou dados antes do teste.
+* **Passos para execução:** detalhamento sequencial das ações a realizar.
+* **Resultado esperado:** o comportamento ou saída esperada que define o sucesso.
+* **Critérios de aceitação:** condições para considerar o teste aprovado.
+
+### Uso dos Cards de Tarefas
+
+Para organização ágil, os CTs devem estar documentados de forma descritiva nos cards das tasks, incluindo:
+
+* Descrição detalhada dos cenários de teste e critérios esperados.
+* Links para documentos de especificação técnica ou layouts.
+* Observações sobre dados mockados, ambientes ou ferramentas específicas.
+
+Essa prática facilita o alinhamento entre desenvolvimento e QA, garantindo clareza e rastreabilidade desde a criação até a execução dos testes.
