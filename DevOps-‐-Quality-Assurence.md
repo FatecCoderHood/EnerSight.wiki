@@ -4,7 +4,7 @@
 
 ## 1. Introdução
 
-O objetivo dos testes de QA é garantir que o sistema esteja em conformidade com os critérios de qualidade, evitando falhas críticas antes do deploy em produção. Diferente dos testes de integração ou unitários, o foco do QA é validar o **comportamento do sistema como um todo**, incluindo performance, segurança, conformidade com padrões de código e usabilidade.
+O objetivo dos testes de QA no processo é garantir que o sistema esteja em conformidade com os critérios de qualidade, evitando falhas críticas antes do deploy em produção. Diferente dos testes de integração ou unitários, o foco do QA é validar o **comportamento do sistema como um todo**, incluindo performance, segurança, conformidade com padrões de código e usabilidade.
 
 No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Backend em Spring Boot e Front-end em React), o QA assegura que:
 
