@@ -23,7 +23,8 @@ Os testes de integração serão realizados de forma progressiva, separando o pr
 
 ### Etapas:
 
-- Criação dos testes pelo desenvolvedor da unidade (classe);
+- Seleção de um dos desenvolvedores (critério de familiaridade) como responsável por uma das camadas;
+- Criação dos testes pelo responsável da camada;
 - Avaliação do teste pelo QA para assegurar a boa qualidade do teste;
 - Analise, durante o pull review, dos testes criados, executando-os para assegurar a integração correta das partes.
 
