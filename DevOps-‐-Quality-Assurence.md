@@ -21,7 +21,7 @@ No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Ba
 
 <a id="topico2"></a>
 
-## 2. Aplicação no Projeto
+## 2. Aplicação no projeto
 
 Os testes de QA serão aplicados em **três frentes principais**: análise estática de código, execução de testes automatizados/manuais e validação de performance e segurança.
 
@@ -40,15 +40,15 @@ Os testes de QA serão aplicados em **três frentes principais**: análise está
 
 <a id="topico3"></a>
 
-## 3. Camadas e Ferramentas
+## 3. Camadas e ferramentas
 
-### A) Camada inferior – ETL e Banco de Dados
+### A) Camada inferior – ETL e banco de dados
 
 * **Objetivo**: Validar a execução correta do fluxo de dados desde a extração até o armazenamento.
 * **Ferramentas**: pytest, dados mockados, banco de testes H2.
 * **Descrição**: Testes verificam se o ETL mantém a integridade dos dados e consistência dos tipos e formatos.
 
-### B) Camada intermediária – Backend (Spring Boot)
+### B) Camada intermediária – Backend (Spring boot)
 
 * **Objetivo**: Garantir a integração correta entre repositórios, serviços e controladores.
 * **Ferramentas**: JUnit 5, Spring Boot Test, H2 Database.
@@ -74,7 +74,7 @@ Os testes de QA serão aplicados em **três frentes principais**: análise está
 
 <a id="topico4"></a>
 
-## 4. Tecnologias Utilizadas
+## 4. Tecnologias utilizadas
 
 * **SonarQube / Sonar Scanner**
 * **JUnit 5**
@@ -87,11 +87,11 @@ Os testes de QA serão aplicados em **três frentes principais**: análise está
 * **Apache JMeter**
 * **OWASP ZAP**
 
-## 5. Casos de Teste (CTs) e Documentação
+## 5. Casos de teste (CTs) e documentação
 
-Os Casos de Teste (CTs) são essenciais para garantir que cada funcionalidade do sistema seja validada de forma consistente e repetível.
+Os Casos de teste (CTs) são essenciais para garantir que cada funcionalidade do sistema seja validada de forma consistente e repetível.
 
-### Estrutura dos Casos de Teste
+### Estrutura dos casos de teste
 
 Cada CT deve conter:
 
@@ -101,7 +101,7 @@ Cada CT deve conter:
 * **Resultado esperado:** o comportamento ou saída esperada que define o sucesso.
 * **Critérios de aceitação:** condições para considerar o teste aprovado.
 
-### Uso dos Cards de Tarefas
+### Uso dos cards de tarefas
 
 Para organização ágil, os CTs devem estar documentados de forma descritiva nos cards das tasks, incluindo:
 
@@ -110,3 +110,28 @@ Para organização ágil, os CTs devem estar documentados de forma descritiva no
 * Observações sobre dados mockados, ambientes ou ferramentas específicas.
 
 Essa prática facilita o alinhamento entre desenvolvimento e QA, garantindo clareza e rastreabilidade desde a criação até a execução dos testes.
+
+## 6. Integração com o processo DevOps
+
+O fluxo de QA está totalmente integrado ao pipeline de **Integração Contínua (CI)** e **Entrega Contínua (CD)**, formando um ciclo de melhoria constante.
+
+### 6.1. Fluxo operacional
+
+1. **Commit & Build**
+   - Todo push no repositório dispara o pipeline de build;
+   - Execução automática de testes unitários e de integração;
+   - Relatórios de cobertura enviados ao SonarQube.
+
+2. **Validação QA**
+   - Ambiente de QA é atualizado automaticamente com a nova build;
+   - Testes automatizados e manuais são executados;
+   - Logs e relatórios são integrados ao CI/CD e registrados nas tasks.
+
+3. **Aprovação e deploy**
+   - Caso o QA aprove, o pipeline segue para staging ou produção;
+   - Métricas de performance e segurança são revisadas;
+   - Falhas interrompem o deploy e geram notificações automáticas.
+
+4. **Feedback contínuo**
+   - Métricas de qualidade (bugs, vulnerabilidades, cobertura, performance) são revisadas semanalmente;
+   - Ajustes no processo são feitos conforme as falhas detectadas.
