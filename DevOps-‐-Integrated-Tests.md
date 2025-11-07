@@ -31,7 +31,7 @@ Um **único desenvolvedor** será designado como **responsável técnico pelos t
    - Ele definirá a padronização, cenários e convenções de escrita dos testes para todo o ecossistema.
 
 2. **Criação dos testes de integração**:
-   - Serão implementados em todas as camadas (ETL, API e Interface) e organizados em arquivos com o prefixo `Integration_...`, para facilitar rastreamento e identificação.
+   - Serão implementados em todas as camadas (ETL, API e Interface), focados em verificar todas as regras de negócio e organizados em arquivos com o prefixo `Integration_...`, para facilitar rastreamento e identificação.
    - Os testes cobrirão tanto cenários de sucesso quanto falhas simuladas, dados inválidos e fluxos incompletos.
 
 3. **Revisão e validação dos testes**:
