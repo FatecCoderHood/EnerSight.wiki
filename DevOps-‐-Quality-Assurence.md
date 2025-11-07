@@ -1,137 +1,95 @@
-# Testes de Qualidade (QA)
+# Processo de QA e DevOps – Fluxo, Indicadores e Aplicabilidade
 
-<a id="topico1"></a>
+## 1. Introdução – Por que existe esse QA?
+O QA serve pra garantir que ninguém solte bomba no ambiente de produção. Antes de qualquer coisa ser aprovada, tem que validar se a parada tá funcionando mesmo, seguindo padrões de código, evitando falhas críticas e garantindo que a experiência do usuário não vai virar pesadelo.
 
-## 1. Introdução
+Esse projeto envolve várias camadas (ETL em Python, Backend em Spring Boot, Frontend em React) e precisa de uma esteira bem integrada pra cada parte falar com a outra sem dor de cabeça.
 
-O objetivo dos testes de QA no processo é garantir que o sistema esteja em conformidade com os critérios de qualidade, evitando falhas críticas antes do deploy em produção. Diferente dos testes de integração ou unitários, o foco do QA é validar o **comportamento do sistema como um todo**, incluindo performance, segurança, conformidade com padrões de código e usabilidade.
+## 2. Como o processo funciona na prática
+O QA não vive só de teoria: tem três pilares centrais aqui – análise estática, testes automatizados/manuais e validação de performance e segurança.
 
-No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Backend em Spring Boot e Front-end em React), o QA assegura que:
+### Etapas principais
+- **Análise estática de código:** SonarQube/Sonar Scanner pega possíveis bugs, code smells, problemas de segurança.
+- **Testes automatizados:** Cada push dispara o pipeline que já roda teste unitário, integração e coleta cobertura.
+- **Testes manuais/exploratórios:** Quando a automação passa, QA vai testar fluxo real, simula uns cenários zoados, testa layout, usabilidade, etc.
+- **Testes de performance e segurança:** JMeter e ZAP garantem que o sistema aguenta o tranco e não tem brechas.
 
-* As funcionalidades estão consistentes e sem regressões;
-* O código segue padrões de qualidade (legibilidade, manutenção e segurança);
-* O deploy no ambiente de QA seja estável antes da liberação em produção.
-
-### Objetivos:
-
-* Detectar e corrigir erros antes que cheguem ao usuário final;
-* Validar padrões de código e boas práticas via ferramentas de análise estática;
-* Assegurar cobertura mínima de testes e execução correta de pipelines CI/CD;
-* Integrar relatórios de qualidade com dashboards de monitoramento.
-
-<a id="topico2"></a>
-
-## 2. Aplicação no projeto
-
-Os testes de QA serão aplicados em **três frentes principais**: análise estática de código, execução de testes automatizados/manuais e validação de performance e segurança.
-
-### Etapas:
-
-* Execução de análise estática de código com **SonarQube / Sonar Scanner**;
-* Execução de testes automatizados (unitários e integração) via CI/CD;
-* Testes manuais exploratórios e de usabilidade realizados pelo QA;
-* Testes de performance e segurança em ambiente controlado.
-
-### Detalhes:
-
-* **Ambiente isolado de QA**: usar banco H2 para backend e dados mockados para frontend e ETL;
-* **Cobertura mínima obrigatória**: 40% de cobertura de código;
-* Relatórios detalhados e logs integrados ao pipeline CI/CD.
-
-<a id="topico3"></a>
+Ambiente de QA isolado sempre, pra não ferrar ninguém.
 
 ## 3. Camadas e ferramentas
+- **ETL e banco:** pytest, dados mock, H2.
+- **Backend (Spring Boot):** JUnit, Spring Test, H2.
+- **Frontend (React):** Jest, React Testing Library, MSW.
+- **Análise estática:** SonarQube.
+- **Performance:** JMeter.
+- **Segurança:** OWASP ZAP.
 
-### A) Camada inferior – ETL e banco de dados
+## 4. Estrutura do fluxo DevOps – passo a passo
 
-* **Objetivo**: Validar a execução correta do fluxo de dados desde a extração até o armazenamento.
-* **Ferramentas**: pytest, dados mockados, banco de testes H2.
-* **Descrição**: Testes verificam se o ETL mantém a integridade dos dados e consistência dos tipos e formatos.
+```mermaid
+graph TD;
+    Commit[Commit do Dev]
+    Build[Build e Análise SonarQube]
+    Testes[Testes Automatizados]
+    DeployQA[Deploy automático no QA]
+    ValidManual[Validação Manual QA]
+    PerfSeg[Teste de Performance/Security]
+    AprovaProd[Aprovação QA → Deploy Produção]
+    Monitora[Monitoramento/Feedback]
+    
+    Commit --> Build
+    Build --> Testes
+    Testes --> DeployQA
+    DeployQA --> ValidManual
+    ValidManual --> PerfSeg
+    PerfSeg --> AprovaProd
+    AprovaProd --> Monitora
+```
 
-### B) Camada intermediária – Backend (Spring boot)
+### O que rola em cada etapa
+- **Commit & Build:** Push no git inicia build/pipeline. Teste unitário/integração roda, cobertura é coletada, SonarQube avalia padrão.
+- **Testes Automatizados:** Passou na análise? Testes rodam (JUnit, Jest, etc). Falhou = pipeline bloqueado.
+- **Deploy no QA:** Se passar tudo, deploy automático no ambiente isolado pra galera do QA.
+- **Validação Manual:** QA faz check rodando manual, vê se o sistema tá ok pro usuário final.
+- **Performance/Security:** JMeter simula usuários, ZAP escaneia por brechas.
+- **Aprovação pra Produção:** QA aprova? Deploy segue pra prod (com último review/manual se necessário).
+- **Monitoramento/Feedback:** Pós-deploy, tudo monitorado. Qualquer zica volta pro backlog pra ajuste.
 
-* **Objetivo**: Garantir a integração correta entre repositórios, serviços e controladores.
-* **Ferramentas**: JUnit 5, Spring Boot Test, H2 Database.
-* **Descrição**: Testes simulam requisições HTTP e verificam persistência de dados, execução de serviços e chamadas entre camadas, isolando o ambiente de produção.
+## 5. Quem faz o quê? (Papéis e responsabilidades)
+- **Dev:** Codar, subir testes, resolver bug avisado pelo QA/CI.
+- **QA:** Testa manual, valida caso de teste, abre bug no board/corrige dados de teste, aprova staging/prod.
+- **Pipeline:** Roda build/teste, envia relatório (código, bugs, cobertura, etc).
+- **Ops:** Monitora ambiente, faz rollback/redeploy caso seja necessário.
 
-### C) Camada superior – Frontend (React)
+## 6. Indicadores (e onde entram no fluxo)
+| Fase do Processo           | Indicador                         | Ferramenta           | Critério de Sucesso             | Se deu ruim...                    |
+|---------------------------|-----------------------------------|----------------------|-------------------------------|------------------------------------|
+| Build/Análise Estática    | Cobertura de Testes               | SonarQube            | ≥ 40%                          | Pipeline bloqueado                 |
+| Build/Análise Estática    | Bugs/Vulnerabilidades             | SonarQube            | 0 críticos                     | Pipeline bloqueado                 |
+| Testes Automatizados      | Sucesso das Builds                | CI/CD                | 95%+ builds passam             | Revisar/de-flake nos testes        |
+| Deploy QA                 | Lead Time de Deploy               | CI/CD                | < 15 min                       | Investigar pipeline                |
+| Validação Manual          | Bugs por Sprint                   | Board de Tasks       | < 5 bugs críticos              | Analisar falha/desenvolvimento     |
+| Validação Manual          | Tempo Médio de Correção           | Board de Tasks       | < 2 dias                       | Priorizar bug                      |
+| Performance               | Tempo de Resposta                 | JMeter/logs          | < 2s                           | Investigar/otimizar                |
+| Produção                  | Falhas em Produção                | Monitoração/logs     | < 1/mês                        | Post-mortem/ajuste processo        |
 
-* **Objetivo**: Confirmar o consumo correto da API e exibição de dados.
-* **Ferramentas**: Jest, React Testing Library, Mock Service Worker (MSW).
-* **Descrição**: Testes validam a renderização correta de dados, tratamento de erros e comportamento em fluxos de carregamento.
+## 7. Como acompanhar os indicadores
+- **Cobertura/Bugs/Vulns:** SonarQube mostra tudo no dashboard.
+- **Sucesso das builds/Lead time:** CI/CD exporta logs, dá pra checar históricos.
+- **Bugs por sprint, tempo médio de correção:** Jira/Trello é o termômetro, cada issue/documentação do bug conta.
+- **Performance/Disponibilidade:** JMeter, logs, Prometheus, Grafana – tudo plugado.
 
-### D) Análise estática
+## 8. Por que esse fluxo é aplicável e replicável?
+- É realista pro time (usa só ferramenta disponível/grátis, cobre o essencial e não trava entrega por burocracia).
+- Tá tão documentado que se outro time pegar, só seguir as seções e já consegue replicar.
+- Onboarding é tranquilo: nova pessoa já sabe como conferir cada etapa, onde olhar indicador e como propor melhoria.
 
-* **Objetivo**: Detectar bugs, code smells e vulnerabilidades antes do deploy.
-* **Ferramentas**: SonarQube / Sonar Scanner.
-* **Descrição**: Scanner de código integrado ao CI/CD, gerando relatórios de cobertura de testes, complexidade, duplicação e problemas de segurança.
+## 9. Checklist rápido pra onboarding
+- [ ] Tem acesso ao repo, SonarQube, CI/CD e board de tasks?
+- [ ] Leu fluxo operacional e critérios de bloqueio?
+- [ ] Sabe onde ver cada indicador?
+- [ ] Já fez validação manual/exploratória simulando bug?
+- [ ] Sabe onde criar/encerrar bug/issue?
 
-### E) Performance e segurança
-
-* **Objetivo**: Garantir que o sistema suporte a carga esperada e esteja seguro contra vulnerabilidades.
-* **Ferramentas**: Apache JMeter (performance), OWASP ZAP (segurança).
-* **Descrição**: Testes simulam usuários reais, verificando tempos de resposta, estabilidade sob carga e exposição a ataques comuns.
-
-<a id="topico4"></a>
-
-## 4. Tecnologias utilizadas
-
-* **SonarQube / Sonar Scanner**
-* **JUnit 5**
-* **Spring Boot Test**
-* **Banco de Dados H2**
-* **pytest**
-* **Jest**
-* **React Testing Library**
-* **Mock Service Worker (MSW)**
-* **Apache JMeter**
-* **OWASP ZAP**
-
-## 5. Casos de teste (CTs) e documentação
-
-Os Casos de teste (CTs) são essenciais para garantir que cada funcionalidade do sistema seja validada de forma consistente e repetível.
-
-### Estrutura dos casos de teste
-
-Cada CT deve conter:
-
-* **Título claro e objetivo:** descrevendo a funcionalidade ou comportamento testado.
-* **Pré-condições:** estado necessário do sistema ou dados antes do teste.
-* **Passos para execução:** detalhamento sequencial das ações a realizar.
-* **Resultado esperado:** o comportamento ou saída esperada que define o sucesso.
-* **Critérios de aceitação:** condições para considerar o teste aprovado.
-
-### Uso dos cards de tarefas
-
-Para organização ágil, os CTs devem estar documentados de forma descritiva nos cards das tasks, incluindo:
-
-* Descrição detalhada dos cenários de teste e critérios esperados.
-* Links para documentos de especificação técnica ou layouts.
-* Observações sobre dados mockados, ambientes ou ferramentas específicas.
-
-Essa prática facilita o alinhamento entre desenvolvimento e QA, garantindo clareza e rastreabilidade desde a criação até a execução dos testes.
-
-## 6. Integração com o processo DevOps
-
-O fluxo de QA está totalmente integrado ao pipeline de **Integração Contínua (CI)** e **Entrega Contínua (CD)**, formando um ciclo de melhoria constante.
-
-### 6.1. Fluxo operacional
-
-1. **Commit & Build**
-   - Todo push no repositório dispara o pipeline de build;
-   - Execução automática de testes unitários e de integração;
-   - Relatórios de cobertura enviados ao SonarQube.
-
-2. **Validação QA**
-   - Ambiente de QA é atualizado automaticamente com a nova build;
-   - Testes automatizados e manuais são executados;
-   - Logs e relatórios são integrados ao CI/CD e registrados nas tasks.
-
-3. **Aprovação e deploy**
-   - Caso o QA aprove, o pipeline segue para staging ou produção;
-   - Métricas de performance e segurança são revisadas;
-   - Falhas interrompem o deploy e geram notificações automáticas.
-
-4. **Feedback contínuo**
-   - Métricas de qualidade (bugs, vulnerabilidades, cobertura, performance) são revisadas semanalmente;
-   - Ajustes no processo são feitos conforme as falhas detectadas.
+## 10. Observações finais
+Esse fluxo foi pensado pra ser realmente útil, não só enfeite de documentação. Se algo não ficou claro ou faltar algum indicador, é só apontar – o importante é rodar liso na prática.
