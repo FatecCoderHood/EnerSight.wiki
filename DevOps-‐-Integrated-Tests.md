@@ -22,7 +22,7 @@ Diferentemente dos testes unitários, que analisam funções isoladas, os testes
 
 Os testes de integração serão aplicados **ao projeto como um todo**, abrangendo todos os repositórios — **ETL**, **Backend** e **Frontend** — para validar o fluxo de dados completo entre as camadas e garantir que a comunicação entre elas atenda às regras de negócio e aos contratos de integração.
 
-Um **único desenvolvedor** será designado como **responsável técnico pelos testes de integração de todo o projeto**, escolhido com base no critério de **maior conhecimento técnico geral** sobre o sistema e suas interdependências. Este profissional ficará encarregado de **criar, manter e revisar** os testes, assegurando que as implementações cubram cenários reais e reflitam fielmente os requisitos de negócio.
+Um **único desenvolvedor** será designado como **responsável técnico pelos testes de integração de todo o projeto** Este profissional ficará encarregado de **criar, manter e revisar** os testes, assegurando que as implementações cubram cenários reais e reflitam fielmente os requisitos de negócio.
 
 ## 2.1. Estrutura e Etapas
 
