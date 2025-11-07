@@ -1,64 +1,90 @@
 # Testes de Integração (Integrated Tests)
 
 <a id="topico1"></a>
-## 1. Introdução 
 
-O objetivo de tais testes é validar a comunicação entre os diferentes módulos do sistema, garantindo que todas as partes do projeto funcionem em harmonia. Diferente dos testes unitários, que verificam funções isoladas, o foco dos testes integrados é assegurar que haja coerência, compatibilidade e troca adequada de dados entre as partes que compõem a aplicação, entregando assim uma experiência ideal para o usuário final.
+## 1. Introdução
 
-No contexto deste projeto, que integra múltiplos componentes (ETL em Python, Backend em Spring Boot e Front-end em React), os testes de integração são essenciais para garantir que o fluxo de dados ocorra sem inconsistências: desde a extração e transformação de informações no ETL, passando pelo armazenamento e exposição via API, até a exibição dos resultados na interface do usuário
+Os **testes de integração** têm como objetivo validar se as diferentes partes do sistema funcionam corretamente quando operam juntas, garantindo a comunicação adequada entre módulos e a coerência das regras de negócio.
+
+Diferentemente dos testes unitários, que analisam funções isoladas, os testes integrados verificam a interação entre componentes como o **Backend**, o **ETL** e o **Frontend**, assegurando que todo o ecossistema trabalhe de forma harmônica e estável.
 
 ### Objetivos:
 
-* Verificar a correta comunicação entre Frontend, Backend e sistema ETL; 
-* Garantir que os endpoints REST do backend sejam consumidos de forma adequada pelo frontend;
-* Validar fluxos completos de extração, transformação e carregamento de dados;
-* Antecipar falhas em integrações de serviços, reduzindo retrabalho;
-* Manter consistência e estabilidade no pipeline DevOps (CI/CD).
+* Verificar a comunicação entre Frontend, Backend e ETL;  
+* Garantir que os endpoints REST do backend sejam corretamente consumidos;  
+* Validar fluxos completos de extração, processamento e exibição de dados;  
+* Antecipar falhas de integração e reduzir retrabalho em deploys;  
+* Manter consistência e estabilidade no pipeline DevOps (CI/CD).  
 
 <a id="topico2"></a>
 
 ## 2. Aplicação no Projeto
 
-Os testes de integração serão realizados de forma progressiva, separando o projeto em três camadas, garantindo a validação completa do fluxo de dados entre os componentes. A primeira etapa abrangerá a "camada inferior", verificando os processos de ETL desenvolvidos em Python e o correto salvamento das informações no banco de dados. Em seguida, serão testadas as integrações da "camada intermediária", responsável pelo backend em Spring, assegurando a comunicação entre o servidor e o banco. Por fim, a "camada superior", composta pelo frontend em React, será validada quanto à correta interação com o backend e à exibição consistente dos dados para o usuário.
+Os testes de integração serão aplicados **ao projeto como um todo**, abrangendo todos os repositórios — **ETL**, **Backend** e **Frontend** — para validar o fluxo de dados completo entre as camadas e garantir que a comunicação entre elas atenda às regras de negócio e aos contratos de integração.
 
-### Etapas:
+Um **único desenvolvedor** será designado como **responsável técnico pelos testes de integração de todo o projeto**, escolhido com base no critério de **maior conhecimento técnico geral** sobre o sistema e suas interdependências. Este profissional ficará encarregado de **criar, manter e revisar** os testes, assegurando que as implementações cubram cenários reais e reflitam fielmente os requisitos de negócio.
 
-- Seleção de um dos desenvolvedores (critério de familiaridade) como responsável por uma das camadas;
-- Criação dos testes pelo responsável da camada;
-- Avaliação do teste pelo QA para assegurar a boa qualidade do teste;
-- Analise, durante o pull review, dos testes criados, executando-os para assegurar a integração correta das partes.
+## 2.1. Estrutura e Etapas
 
-### Detalhes:
+1. **Designação do responsável único**:
+   - Um desenvolvedor com domínio global sobre o projeto (ETL, Backend e Frontend) será responsável pela criação e manutenção dos testes de integração.
+   - Ele definirá a padronização, cenários e convenções de escrita dos testes para todo o ecossistema.
 
-- **Ambiente de testes isolado**: usar banco H2 para o back-end e dados mockados no front-end.
-- **Cobertura mínima obrigatória**: 40% de cobertura de código.
-- Relatórios de cobertura e logs detalhados, integrados ao pipeline DevOps.
+2. **Criação dos testes de integração**:
+   - Serão implementados em todas as camadas (ETL, API e Interface) e organizados em arquivos com o prefixo `Integration_...`, para facilitar rastreamento e identificação.
+   - Os testes cobrirão tanto cenários de sucesso quanto falhas simuladas, dados inválidos e fluxos incompletos.
 
-## 2.1. Camadas:
+3. **Revisão e validação dos testes**:
+   - O QA e o revisor técnico do projeto validarão periodicamente os testes, garantindo qualidade e alinhamento com os requisitos de negócio.
+   - As execuções dos testes ocorrerão automaticamente durante o processo de *Pull Request*.
 
-### A) Camada Inferior – ETL e Banco de Dados
+4. **Integração com o pipeline DevOps (CI/CD)**:
+   - Os testes serão executados automaticamente via **GitHub Actions**, garantindo que cada alteração passe por validação completa.
+   - Logs e relatórios de cobertura serão armazenados e disponibilizados no painel DevOps.
 
-- Objetivo: Validar o fluxo de dados desde a extração até o armazenamento.
-- Ferramentas: pytest, dados mockados e banco local de testes.
-- Descrição: Testes verificarão se o ETL executa corretamente as etapas de extração, transformação e carga, mantendo a integridade dos dados e a consistência dos tipos e formatos.
+## 2.2. Tecnologias e Ferramentas
 
-### B) Camada Intermediária – Back-end (Spring Boot)
+| Camada | Linguagem | Framework de Teste | Ferramentas Complementares |
+|--------|------------|--------------------|----------------------------|
+| **ETL** | Python | `pytest` | `unittest.mock`, `pytest-httpserver`, `coverage.py` |
+| **Backend** | Java (Spring Boot) | `JUnit 5` | `Mockito`, `Testcontainers`, `Jacoco` |
+| **Frontend** | JavaScript/TypeScript (React) | `Jest` + `React Testing Library` | `MSW (Mock Service Worker)` |
 
-- Objetivo: Assegurar a integração entre repositórios, serviços e controladores.
-- Ferramentas: JUnit 5, Spring Boot Test e banco de dados em memória H2.
-- Descrição: A aplicação será testada utilizando o banco de dados H2, com injeção de dependências e requisições HTTP simuladas. Seu uso permite um isolamento do ambiente de testes, verificando se há a correta persistência dos dados.
+## 2.3. Foco e Regras de Negócio Validadas
 
-### C) Camada Superior – Front-end (React)
+Os testes de integração terão como foco validar as **regras de negócio** e os **fluxos críticos** que cruzam mais de uma camada do sistema.
 
-- Objetivo: Confirmar o consumo e a exibição correta dos dados da API.
-- Ferramentas: Jest, React Testing Library e Mock Service Worker (MSW).
-- Descrição: Os testes validarão a integração dos componentes com a API, simulando respostas e verificando se os dados são renderizados corretamente, além de testar o comportamento em casos de erro ou carregamento.
+1. **Validação de entradas e saídas**:  
+   Garantir que campos obrigatórios, tipos e formatos estejam corretos ao longo de todo o fluxo.  
 
-<a id="topico3"></a>
+2. **Deduplicação e consistência**:  
+   Assegurar que registros duplicados sejam tratados adequadamente, tanto na extração quanto na carga de dados.  
 
-## 3. Tecnologias Utilizadas:
-- __JUnit 5__
-- __Spring Boot Test__ 
-- __Banco de Dados H2__
-- __pytest__
-- __Jest__
+3. **Contratos entre camadas**:  
+   Validar que o formato e os nomes dos campos trafegando entre o ETL, Backend e Frontend estejam padronizados e compatíveis.  
+
+4. **Tratamento de exceções**:  
+   Simular falhas de rede, timeouts, entradas inválidas e erros de comunicação para validar a resiliência do sistema.  
+
+5. **Fluxos ponta a ponta**:  
+   Executar testes completos, do dado de entrada até a exibição na interface, confirmando que o sistema trabalha em coerência com as regras de negócio.  
+
+## 2.4. Critérios de Qualidade e Cobertura
+
+- **Cobertura mínima obrigatória:** 80% de classes e métodos críticos.  
+- **Execução automatizada:** em cada *commit* ou *pull request*.  
+- **Falhas bloqueantes:** qualquer teste de integração com falha interrompe o deploy.  
+- **Monitoramento contínuo:** indicadores de cobertura e falhas visíveis no painel DevOps.  
+
+## 3. Tecnologias Utilizadas
+
+- **JUnit 5**  
+- **Spring Boot Test**  
+- **Banco de Dados H2 (em memória)**  
+- **pytest**  
+- **Jest**  
+- **React Testing Library**  
+- **Mock Service Worker (MSW)**  
+- **Jacoco / Coverage.py**  
+- **GitHub Actions (CI/CD)**  
+
