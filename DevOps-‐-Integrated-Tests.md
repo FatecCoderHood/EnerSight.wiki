@@ -33,9 +33,10 @@ Um **único desenvolvedor** será designado como **responsável técnico pelos t
 2. **Criação dos testes de integração**:
    - Serão implementados em todas as camadas (ETL, API e Interface), focados em verificar todas as regras de negócio e organizados em arquivos com o prefixo `Integration_...`, para facilitar rastreamento e identificação.
    - Os testes cobrirão tanto cenários de sucesso quanto falhas simuladas, dados inválidos e fluxos incompletos.
+   - Criação de um ambiente isolado para execução dos testes.
 
 3. **Revisão e validação dos testes**:
-   - O QA e o revisor técnico do projeto validarão periodicamente os testes, garantindo qualidade e alinhamento com os requisitos de negócio.
+   - O QA validara os testes, garantindo qualidade e alinhamento com os requisitos de negócio.
    - As execuções dos testes ocorrerão automaticamente durante o processo de *Pull Request*.
 
 4. **Integração com o pipeline DevOps (CI/CD)**:
