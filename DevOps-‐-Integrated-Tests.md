@@ -75,7 +75,7 @@ Os testes de integração terão como foco validar as **regras de negócio** e o
 - **Cobertura mínima obrigatória:** 80% de classes e métodos críticos.  
 - **Execução automatizada:** em cada *commit* ou *pull request*.  
 - **Falhas bloqueantes:** qualquer teste de integração com falha interrompe o deploy.  
-- **Monitoramento contínuo:** indicadores de cobertura e falhas visíveis no painel DevOps.  
+- **Monitoramento contínuo:** indicadores de cobertura e falhas visíveis no painel do SonarCube  
 
 ## 3. Tecnologias Utilizadas
 
