@@ -104,9 +104,9 @@ O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões t�
 
 O ambiente foi planejado para suportar o crescimento progressivo do número de usuários ao longo dos meses iniciais do projeto:
 
-- **Mês 1:** Suporte a **até 200 usuários simultâneos**, utilizando uma instância **EC2 t3.micro** e banco de dados **RDS Single-AZ** dentro do limite do **AWS Free Tier**.  
-- **Mês 2:** Escalonamento para **até 4.000 usuários**, com aumento da capacidade da instância para **t3.small** ou **t3.medium**, além da otimização de cache e balanceamento via **Nginx**.  
-- **Mês 3:** Expansão para **até 20.000 usuários**, com possibilidade de migração para **AWS ECS (Elastic Container Service)** ou **Auto Scaling Group** em múltiplas zonas de disponibilidade (Multi-AZ), garantindo alta disponibilidade e tolerância a falhas.  
+- **1º Mês:** Suporte a **até 200 usuários simultâneos**, utilizando uma instância **EC2 t3.micro** e banco de dados **RDS Single-AZ** dentro do limite do **AWS Free Tier**.  
+- **12º Mês:** Escalonamento para **até 4.000 usuários**, com aumento da capacidade da instância para **t3.small** ou **t3.medium**, além da otimização de cache e balanceamento via **Nginx**.  
+- **18º Mês:** Expansão para **até 20.000 usuários**, com possibilidade de migração para **AWS ECS (Elastic Container Service)** ou **Auto Scaling Group** em múltiplas zonas de disponibilidade (Multi-AZ), garantindo alta disponibilidade e tolerância a falhas.  
 
 Essa estratégia de crescimento modular garante **escalabilidade horizontal e vertical**, permitindo que o sistema acompanhe o aumento de demanda de forma controlada e sustentável, sem comprometer desempenho nem ultrapassar o orçamento previsto.
 
