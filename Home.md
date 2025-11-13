@@ -42,6 +42,24 @@ Foco em metodologias, boas práticas e controle de qualidade no fluxo de desenvo
 
 ---
 
+## 🟦 Dimensão de Produto
+
+A documentação referente à **Dimensão de Produto**, incluindo especificações funcionais, requisitos aprovados, protótipos, wireframes, user stories e qualquer material voltado ao entendimento do produto final, **não fica na Wiki**.
+
+📌 **Toda documentação de Produto deve ser armazenada no repositório `docs` do projeto**, garantindo que o cliente e stakeholders tenham acesso fácil e organizado ao conteúdo entregue.
+
+---
+
+## 🟨 Documentação para o Cliente
+
+Seguindo o mesmo padrão da Dimensão de Produto:
+
+📌 **Toda documentação preparada para o cliente — manuais, guias, padrões, diagramas, wireframes, scripts de banco, entregáveis e artefatos finais — deve ser colocada no repositório `docs`.**
+
+A Wiki permanece focada apenas em **como a equipe trabalha** (processos e DevOps), enquanto o repositório `docs` armazena **o que é entregue ao cliente**.
+
+---
+
 ## 🧠 Objetivo Geral
 
 > Criar um repositório de conhecimento técnico e estratégico, documentando **como** a equipe opera, **quais ferramentas** utiliza e **quais padrões** mantém em seus projetos.
