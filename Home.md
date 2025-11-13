@@ -54,7 +54,7 @@ A documentação referente à **Dimensão de Produto**, incluindo especificaçõ
 
 Seguindo o mesmo padrão da Dimensão de Produto:
 
-📌 **Toda documentação preparada para o cliente — manuais, guias, padrões, diagramas, wireframes, scripts de banco, entregáveis e artefatos finais — deve ser colocada no repositório `docs`.**
+📌 **Toda documentação preparada para o cliente — manuais, guias, padrões, diagramas, wireframes, scripts de banco, entregáveis e artefatos finais — deve ser colocada no repositório [docs](https://github.com/FatecNeoHorizon/API_5SEM_DOCS).**
 
 A Wiki permanece focada apenas em **como a equipe trabalha** (processos e DevOps), enquanto o repositório `docs` armazena **o que é entregue ao cliente**.
 
