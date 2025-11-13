@@ -73,12 +73,13 @@ PO prioriza backlog; histórias com **critérios de aceite prontos**. **Entrada 
 - Dev escreve testes unitários **antes** de codificar (TDD)
 - Dev testa localmente: código funciona no ambiente dele
 
-### 4.3 PR / Code Review (Peer review)
-**Revisão obrigatória por outro dev**; checar critérios de aceite e referência aos IDs de requisito.
+### 4.3 PR / Code Review com Rastreabilidade de Requisitos (Peer review)
+**Revisão obrigatória por outro dev**; checar critérios de aceite e referência aos IDs de requisito. **Template de PR vincula mudanças ao requisito do PO.**
 
 - Outro dev revisa: código tá limpo? Tem testes? Atende critérios de aceite?
 - Dev comenta ou aprova
-- Template de PR inclui ID do requisito (rastreabilidade)
+- Template de PR inclui ID do requisito (rastreabilidade requisito → PR → teste)
+- PO tem visibilidade sobre o que está sendo implementado e validado
 
 ### 4.4 CI (Pipeline)
 **Build, SonarQube (qualidade estática), testes automatizados (unit+integration)**. Falha = bloqueio do PR.
@@ -145,56 +146,84 @@ PO prioriza backlog; histórias com **critérios de aceite prontos**. **Entrada 
 
 ---
 
-## 6. Indicadores
+## 6. Indicadores Completos
 
-### 6.1 Indicadores de Planejamento e Execução
+### 6.1 Indicadores de Scrum e Planejamento
 
-| Indicador | Onde medir | Meta sugerida |
-|-----------|-----------|---|
-| Burndown da sprint | GitHub Projects | Completar backlog planejado até fim da sprint |
-| Velocidade (story points/sprint) | Histórico de sprints | Estável (média 3-5 sprints) |
-| Valor entregue | Métricas de uso / feedback | Aumentar adoção vs baseline |
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Burndown da sprint | GitHub Projects | Completar backlog planejado até fim da sprint | SM |
+| Velocidade (story points/sprint) | Histórico de sprints | Estável (média 3-5 sprints) | SM/PO |
+| Taxa de sucesso das entregas | GitHub Projects | ≥ 90% tarefas completadas no prazo | SM |
+| Lead Time & Cycle Time | GitHub Projects | Diminuir sprint a sprint | SM/Dev |
 
-### 6.2 Indicadores de Qualidade de Código
+### 6.2 Indicadores do Product Owner (PO)
 
-| Indicador | Onde medir | Meta sugerida |
-|-----------|-----------|---|
-| Cobertura de testes | SonarQube | ≥ 40% |
-| Bugs críticos | SonarQube | 0 críticos |
-| Vulnerabilidades críticas | SonarQube | 0 críticos |
-| Code Smells | SonarQube | Diminuir sprint a sprint |
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Acuracidade do Backlog | Feedback do time | Prioridades alinhadas ao valor do negócio | PO |
+| Taxa de conversão do backlog | GitHub Projects | % de itens que viraram features entregues | PO |
+| Valor entregue | Métricas de uso / feedback | Aumentar adoção vs baseline | PO |
+| Taxa de erro associada | Monitoramento produção | Diminuir sprint a sprint | PO |
+| Satisfação do cliente | Feedback / NPS | Manter ou aumentar | PO |
 
-### 6.3 Indicadores de Pipeline e Deploy
+### 6.3 Indicadores de Pull Request (PR) e Rastreabilidade
 
-| Indicador | Onde medir | Meta sugerida |
-|-----------|-----------|---|
-| Taxa de sucesso dos builds | GitHub Actions logs | ≥ 95% builds verdes |
-| Lead time de deploy (commit → prod) | GitHub Actions metrics | < 60 min |
-| Testes automatizados com sucesso | CI/CD | ≥ 95% passar |
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Tamanho do PR | GitHub | PRs < 400 linhas | Dev |
+| Lead Time do PR | GitHub | Merge em < 1 dia | Dev/SM |
+| PR Flow Ratio | GitHub | Proporção equilibrada (abertos, revisão, fechados) | Dev |
+| Maturity Ratio do PR | GitHub | ≥ 90% aprovados sem retrabalho | Dev |
+| Rastreabilidade PR → Requisito | GitHub (template) | 100% PRs linkados a requisito | Dev/PO |
+| Cobertura de requisitos | GitHub Issues + SonarQube | 100% requisitos com PR e testes | PO/Dev |
 
-### 6.4 Indicadores de QA e Validação
+### 6.4 Indicadores de Qualidade de Código
 
-| Indicador | Onde medir | Meta sugerida |
-|-----------|-----------|---|
-| Bugs por sprint (validação) | GitHub Issues | < 5 bugs críticos |
-| MTTR (tempo médio de correção) | GitHub Issues board | < 2 dias (bugs críticos) |
-| Taxa de defeitos escapando | Monitoramento produção | < 1 bug crítico/mês |
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Cobertura de testes | SonarQube | ≥ 40% | Dev |
+| Bugs críticos | SonarQube | 0 críticos | Dev |
+| Vulnerabilidades críticas | SonarQube | 0 críticos | Dev |
+| Code Smells | SonarQube | Diminuir sprint a sprint | Dev |
+| Duplicação de código | SonarQube | < 3% | Dev |
 
-### 6.5 Indicadores de Performance e Produção
+### 6.5 Indicadores de Pipeline e Deploy
 
-| Indicador | Onde medir | Meta sugerida |
-|-----------|-----------|---|
-| Tempo médio de resposta | JMeter / logs | < 2s (endpoints críticos) |
-| Taxa de sucesso de requisições | Logs/APM | ≥ 99.5% |
-| Incidentes em produção | Monitoramento/alertas | < 1 incidente crítico/mês |
-| Uptime do sistema | Monitoramento | ≥ 99.9% |
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Taxa de sucesso dos builds | GitHub Actions logs | ≥ 95% builds verdes | DevOps |
+| Lead time de deploy (commit → prod) | GitHub Actions metrics | < 60 min | DevOps |
+| Testes automatizados com sucesso | CI/CD | ≥ 95% passar | Dev |
+| Flakiness dos testes | GitHub Actions | < 5% testes flaky | Dev |
 
-### 6.6 Observações sobre os Indicadores
+### 6.6 Indicadores de QA e Validação
+
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Bugs por sprint (validação) | GitHub Issues | < 5 bugs críticos | QA |
+| MTTR (tempo médio de correção) | GitHub Issues board | < 2 dias (bugs críticos) | QA/Dev |
+| Taxa de defeitos escapando | Monitoramento produção | < 1 bug crítico/mês | QA |
+| Taxa de rejeição em QA | GitHub Issues | < 10% PRs rejeitados | QA |
+
+### 6.7 Indicadores de Performance e Segurança
+
+| Indicador | Onde medir | Meta sugerida | Responsável |
+|-----------|-----------|---|---|
+| Tempo médio de resposta | JMeter / logs | < 2s (endpoints críticos) | Dev/DevOps |
+| Taxa de sucesso de requisições | Logs/APM | ≥ 99.5% | Dev/DevOps |
+| Incidentes em produção | Monitoramento/alertas | < 1 incidente crítico/mês | DevOps/Ops |
+| Uptime do sistema | Monitoramento | ≥ 99.9% | DevOps/Ops |
+| Vulnerabilidades encontradas (ZAP) | ZAP scanner | 0 críticas | Dev/Security |
+| Tempo para resolver vulnerabilidade | GitHub Issues | < 1 dia (crítica) | Dev |
+
+### 6.8 Observações sobre os Indicadores
 
 - Comece com **metas moderadas** e vá ajustando com dados reais.
-- Priorize indicadores que o **PO usa** (valor/uso) + indicadores que **evitem risco** (vulnerabilidades críticas, incidentes em produção).
+- Priorize indicadores que o **PO usa** (valor/uso, satisfação) + indicadores que **evitem risco** (vulnerabilidades críticas, incidentes em produção).
 - Faça o **rastreamento requisito → PR → teste** (ex.: colocar o ID do requisito no template do PR) para evidenciar que a cobertura de requisitos existe.
 - Cada sprint, analise os indicadores na retrospectiva e ajuste metas se necessário.
+- **PO tem visibilidade total**: através de PRs linkcados, consegue ver quais requisitos foram implementados, testados e estão em produção.
 
 ---
 
@@ -202,15 +231,15 @@ PO prioriza backlog; histórias com **critérios de aceite prontos**. **Entrada 
 
 | Papel | Responsabilidade |
 |-------|------------------|
-| **Product Owner (PO)** | Escrever requisitos claros, validar critérios de aceitação, garantir que features fazem sentido pro usuário |
+| **Product Owner (PO)** | Escrever requisitos claros, validar critérios de aceitação, garantir que features fazem sentido pro usuário, acompanhar valor entregue |
 | **Scrum Master (SM)** | Garantir que o time segue o fluxo, remover bloqueios, facilitar comunicação entre papéis |
-| **Desenvolvedor (Dev)** | Escrever código limpo, criar testes unitários, fazer code review, resolver bugs reportados |
+| **Desenvolvedor (Dev)** | Escrever código limpo, criar testes unitários, fazer code review, resolver bugs reportados, vincular PRs a requisitos |
 | **QA (integrado no time)** | Testes manuais/exploratórios, validação de comportamento, performance e segurança, aprovação final |
-| **DevOps/Ops** | Manter pipeline rodando, gerenciar ambientes, garantir logs e monitoramento |
+| **DevOps/Ops** | Manter pipeline rodando, gerenciar ambientes, garantir logs e monitoramento, garantir segurança da infraestrutura |
 
 ---
 
-## 8. Checklist de Onboarding para novo membro
+## 8. Checklist de Onboarding para Novo Membro
 
 ### Scrum e Planejamento
 - [ ] Entendi o que é Product Backlog e Sprint Backlog?
@@ -225,6 +254,7 @@ PO prioriza backlog; histórias com **critérios de aceite prontos**. **Entrada 
 - [ ] Consegui escrever um teste unitário (pytest/JUnit/Jest)?
 - [ ] Consegui rodar testes localmente?
 - [ ] Entendi code review (revisar PR de colega)?
+- [ ] Sei linkcar PR ao requisito do PO?
 
 ### Pipeline e DevOps
 - [ ] Sou capaz de acessar GitHub Actions e ver build history?
@@ -251,6 +281,7 @@ Esse fluxo integra **Scrum** (gestão) + **DevOps** (automação) + **QA** (vali
 
 - **Qualidade não é passo final**, é construída desde o começo (dev escreve testes)
 - **Cada papel é responsável** por sua parte (PO especifica claro, dev testa, QA valida, DevOps monitora)
+- **PO tem visibilidade total** via rastreabilidade requisito → PR → teste → deploy
 - **Feedback é rápido** (bug encontrado hoje, corrigido amanhã)
 - **Tudo é mensurável** (cobertura, tempo resposta, bugs por sprint)
 - **Tudo é rastreável** (requisito → PR → teste → deploy)
@@ -261,6 +292,7 @@ Se o processo tá funcionando bem, você vê:
 - Deploy rápido (< 60 min)
 - Time movendo cards rapidinho pro "Done"
 - SonarQube mostrando cobertura crescente
+- Requisitos sendo completamente rastreados de ponta a ponta
 - Usuários satisfeitos
 
 O importante é rodar liso na prática.
