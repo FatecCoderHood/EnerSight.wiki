@@ -1,124 +1,177 @@
-## Introdução
+# **Deploy Automático – Documentação Técnica**
 
-Este documento descreve a função **Deploy Automático** dentro do ambiente DevOps da **Equipe Neo Horizon**.
+## **Introdução**
 
-O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas relacionadas à implantação contínua (CD) dos serviços do projeto, garantindo eficiência, segurança e conformidade com as práticas de CI/CD definidas no pipeline automatizado.
+Este documento descreve a função **Deploy Automático** dentro do ambiente DevOps da Equipe **Neo Horizon**.
+
+O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas relacionadas à implantação contínua (CD) dos serviços do projeto, garantindo eficiência, segurança e conformidade com as práticas de CI/CD definidas no pipeline automatizado, que agora utiliza uma arquitetura **Serverless baseada em AWS ECS Fargate**.
 
 ---
 
 <a id="secao1"></a>
 
-### 1º Seção: **DevOps**
+# **1º Seção: DevOps**
 
 **Foco:** Conceitos, objetivos e planejamento de processos DevOps.
 
-#### 1. Visão Geral
+---
 
-* **Objetivo:**  
-  O Deploy Automático visa integrar continuamente o código-fonte das aplicações (Backend, Frontend e ETL) com o ambiente de execução em nuvem (AWS EC2 e RDS). A prática automatiza todo o processo de build, teste, empacotamento e implantação, reduzindo falhas humanas e acelerando a entrega de valor.
+## **1. Visão Geral**
 
-* **Relevância para o projeto:**  
-  Essa automação garante maior confiabilidade e rastreabilidade nas entregas. Ao adotar CI/CD, o time evita processos manuais, reduz downtime e assegura que cada nova versão seja implantada de forma padronizada e segura.
+### **Objetivo**
+
+O Deploy Automático visa integrar continuamente o código-fonte das aplicações (Backend Java/Spring Boot e Frontend React/Nginx) com o ambiente de execução em nuvem **AWS ECS Fargate** e **RDS PostgreSQL**.
+A prática automatiza todo o processo de build, teste, empacotamento e implantação, reduzindo falhas humanas e acelerando a entrega de valor de forma serverless.
+
+### **Relevância para o Projeto**
+
+A automação, fundamentada em **GitOps**, garante maior confiabilidade e rastreabilidade, pois o estado desejado da aplicação é definido pelo código na **branch main**.
+A transição para o ECS Fargate elimina a gestão de instâncias EC2, reduzindo sobrecarga operacional e elevando a escalabilidade.
 
 ---
 
 <a id="secao2"></a>
 
-### 2º Seção: **Produto**
+# **2º Seção: Produto**
 
 **Foco:** Descrição do problema e da solução proposta.
 
-#### 1. Solução do Produto
+---
 
-* **Contexto do Problema:**  
-  O projeto envolve múltiplos componentes (Java Spring Boot, React, Python/ETL) que precisavam ser implantados manualmente, exigindo conhecimento técnico e tempo do time.
+## **1. Solução do Produto**
 
-* **Problema:**  
-  A ausência de um processo automatizado dificultava a integração entre os serviços, gerando inconsistências e risco de erro humano durante o deploy.
+### **Contexto do Problema**
 
-* **Objetivo da Solução:**  
-  Criar um pipeline de **Continuous Deployment (CD)** capaz de compilar, testar, empacotar e publicar automaticamente as aplicações em uma infraestrutura AWS.
+O projeto possui múltiplos componentes (Java Spring Boot, React, Python/ETL) que antes exigiam implantação manual em EC2, causando inconsistências e risco de erro humano.
 
-* **Solução Proposta:**  
-  Implantação de um pipeline **GitHub Actions** com integração ao **AWS EC2** e **RDS**, utilizando **SSH seguro e Docker Compose** para orquestrar o ambiente.  
-  O backend é empacotado em container Docker, o frontend é servido via Nginx, e o ETL Python é agendado como job automatizado.
+### **Problema**
 
-* **Benefícios Esperados:**  
-  - Deploys consistentes e rastreáveis.  
-  - Menor tempo entre desenvolvimento e entrega.  
-  - Redução de falhas humanas.  
-  - Ambiente seguro e econômico dentro do **AWS Free Tier**.
+A ausência de um processo **serverless e seguro** para orquestração de containers dificultava o uso de Task Definitions multi-container e a proteção de credenciais durante o deploy.
+
+### **Objetivo da Solução**
+
+Criar um pipeline de **Continuous Deployment (CD)** com GitHub Actions que:
+
+* compile, teste e empacote as aplicações,
+* publique automaticamente imagens no **AWS ECR**,
+* atualize o serviço **ECS Fargate** com imagens otimizadas.
+
+### **Solução Proposta**
+
+Pipeline GitHub Actions autenticado via **OIDC (Zero Trust)** para interação com:
+
+* **AWS ECR**: armazenamento de imagens Docker (Multi-Stage).
+* **AWS ECS Fargate**: execução e orquestração da aplicação multi-container.
+* **AWS RDS**: etapa de migração executada por uma Task Fargate dedicada.
+
+### **Benefícios Esperados**
+
+* Deploys rápidos com **rolling updates** do ECS
+* Segurança reforçada via OIDC e Secrets Manager
+* Eliminação da gestão de infraestrutura (serverless)
+* Imagens leves via Multi-Stage Builds
 
 ---
 
 <a id="secao3"></a>
 
-### 3º Seção: **Desenvolvimento**
-
-#### 2. Implementação DevOps
-
-* **O que foi feito:**  
-  - Criação de um **pipeline multi-stage no GitHub Actions**, com estágios de build, teste, empacotamento e deploy.  
-  - Uso de **Docker Compose** para coordenar a execução dos contêineres (Spring Boot + Nginx + ETL).  
-  - Deploy automático via **SSH seguro** na instância **EC2**.  
-  - Execução de **migrações de banco de dados** (Flyway/Liquibase) antes da atualização da aplicação.  
-  - Configuração de **AWS RDS** como banco de dados gerenciado e integração direta ao pipeline.  
-
-* **Desafios e soluções:**  
-  - **Gerenciamento de múltiplas linguagens:** resolvido com actions específicas (setup-java, setup-node, setup-python).  
-  - **Segurança de credenciais:** solucionada com autenticação via **OpenID Connect (OIDC)** e **IAM Role** da AWS, eliminando chaves estáticas.  
-  - **Limite do AWS Free Tier:** mitigado com **shutdown automatizado via Lambda e CloudWatch Events**, preservando o consumo mensal.  
-
-* **Ferramentas:**  
-  - **Integração Contínua / CI:** GitHub Actions  
-  - **Implantação / CD:** SSH Action + Docker Compose  
-  - **Infraestrutura:** AWS EC2, AWS RDS  
-  - **Monitoramento:** AWS CloudWatch e Billing Alerts  
-  - **Gerenciamento de Dependências:** Maven, NPM, Pipenv  
-
-* **Justificativas Técnicas:**  
-  - O **GitHub Actions** foi escolhido pela integração nativa com repositórios e custo zero.  
-  - O **AWS RDS** elimina a sobrecarga operacional de manutenção de bancos de dados.  
-  - O **Docker Compose** simplifica a orquestração e garante implantações atômicas.  
-  - O uso de **OIDC + IAM Role** aumenta a segurança e conformidade com práticas modernas de DevSecOps.  
+# **3º Seção: Desenvolvimento**
 
 ---
 
-#### 3. Entregas por Sprint
+## **2. Implementação DevOps**
 
-* **Sprint 1 – MVP**
-  - US-01: Configuração do pipeline inicial no GitHub Actions.  
-  - US-02: Build automatizado do backend e frontend.  
+### **O que foi feito**
 
-* **Sprint 2 – Melhorias**
-  - US-03: Integração com EC2 e RDS via Docker Compose.  
-  - US-04: Adição de migrações automáticas e variáveis de ambiente seguras.  
+* Criação de duas pipelines (Backend/Frontend) convergindo para o mesmo Task Definition multi-container.
+* Uso de **OIDC + IAM Role** para autenticação segura do GitHub.
+* Adoção de **Multi-Stage Builds** para imagens otimizadas.
+* Deploy seletivo com **amazon-ecs-render-task-definition**.
+* Configuração de **ALB** roteando `/api/*` para Backend e `/*` para Frontend.
 
-* **Sprint 3 – Otimização**
-  - US-05: Automação de desligamento de instâncias (Lambda + CloudWatch).  
-  - US-06: Implementação de monitoramento e alertas de custos AWS.  
+### **Desafios e Soluções**
+
+**Acoplamento do Task Definition:**
+Resolvido com render-task-definition para atualizar só o container alterado.
+
+**Segurança de Credenciais:**
+Uso de **AWS Secrets Manager**, eliminando variáveis sensíveis expostas.
+
+**Migração de Banco durante o deploy:**
+Implementação de uma Task Fargate dedicada, executada antes do rolling update.
+
+### **Ferramentas**
+
+* **CI:** GitHub Actions
+* **Registry:** AWS ECR
+* **CD:** ECS Fargate, AWS CLI
+* **Orquestração:** Task Definition Multi-Container
+* **Segurança:** OIDC, IAM Role, Secrets Manager
+* **Banco:** RDS PostgreSQL
+* **Roteamento:** ALB
+
+### **Justificativas Técnicas**
+
+* ECS Fargate = serverless + escalabilidade horizontal.
+* OIDC elimina chaves estáticas (Zero Trust).
+* Secrets Manager protege credenciais no runtime.
+* Multi-Stage Builds reduzem ataques e aceleram deploys.
 
 ---
 
-#### 4. Plano de Escalabilidade
+## **3. Entregas por Sprint**
 
-O ambiente foi planejado para suportar o crescimento progressivo do número de usuários ao longo dos meses iniciais do projeto:
+### **Sprint 1 – MVP Serverless**
 
-- **1º Mês:** Suporte a **até 200 usuários simultâneos**, utilizando uma instância **EC2 t3.micro** e banco de dados **RDS Single-AZ** dentro do limite do **AWS Free Tier**.  
-- **12º Mês:** Escalonamento para **até 4.000 usuários**, com aumento da capacidade da instância para **t3.small** ou **t3.medium**, além da otimização de cache e balanceamento via **Nginx**.  
-- **18º Mês:** Expansão para **até 20.000 usuários**, com possibilidade de migração para **AWS ECS (Elastic Container Service)** ou **Auto Scaling Group** em múltiplas zonas de disponibilidade (Multi-AZ), garantindo alta disponibilidade e tolerância a falhas.  
+* US-01: Configuração das pipelines (Backend/Frontend).
+* US-02: Build e push automático das imagens para o ECR.
 
-Essa estratégia de crescimento modular garante **escalabilidade horizontal e vertical**, permitindo que o sistema acompanhe o aumento de demanda de forma controlada e sustentável, sem comprometer desempenho nem ultrapassar o orçamento previsto.
+### **Sprint 2 – Segurança e Orquestração**
+
+* US-03: Autenticação via OIDC + IAM Role.
+* US-04: Task Definition multi-container + ALB.
+* US-05: Deploy seletivo via render-task-definition.
+
+### **Sprint 3 – Estabilidade e Dados**
+
+* US-06: Secrets Manager para credenciais.
+* US-07: Task Fargate para migração.
+* US-08: Testes de rolling update e health checks.
+
+---
+
+## **4. Plano de Escalabilidade**
+
+### **1º Mês (MVP)**
+
+Suporte a até **200 usuários**, usando Tasks Fargate mínimas para menor custo.
+
+### **12º Mês**
+
+Escalabilidade para até **4.000 usuários**, usando Auto Scaling com métricas (CPU, requisições ALB).
+
+### **18º Mês**
+
+Atinge até **20.000 usuários**, com otimização contínua de imagens e health checks.
+ECS Fargate já oferece **Multi-AZ** nativo.
 
 ---
 
 <a id="secao4"></a>
 
-### 4º Seção: **Resultado**
+# **4º Seção: Resultado**
 
-#### **Conclusão**
+## **Conclusão**
 
-A implementação do **Deploy Automático** proporcionou à Equipe Neo Horizon um pipeline confiável, seguro e de baixo custo.  
-O uso combinado de **GitHub Actions, Docker e AWS Free Tier** reduziu a complexidade operacional e aumentou a eficiência das entregas.  
+A implementação do Deploy Automático baseada em **ECS Fargate + OIDC** revolucionou o ciclo de entrega da Equipe Neo Horizon.
+A arquitetura serverless, aliada a práticas de segurança Zero Trust e otimização de imagens, resultou em um pipeline:
 
-Como próximos passos, planeja-se evoluir para **observabilidade avançada (Prometheus + Grafana)** e **integração com pipelines de testes automatizados**, aprimorando ainda mais a maturidade DevOps do projeto.
+* eficiente
+* seguro
+* escalável
+* de baixo custo operacional
+
+### **Próximos Passos**
+
+* Integrar SAST/DAST ao pipeline
+* Evoluir a Task de migração para um pipeline **Flyway/Liquibase** em Lambda
