@@ -86,20 +86,73 @@ A gestão do processo de desenvolvimento é feita em duas camadas:
 
 ---
 
-### 2.4 Integração com GitHub (Código e Versionamento)
+### 2.4. Padrões de Commit
 
-- **Branches e commits** são nomeados com os IDs das issues:  
-  Ex.: `feat/issue-23-visualizar-horas`
-- **Pull Requests** vinculam alterações à issue original, garantindo rastreabilidade direta entre código e requisito.
-https://github.com/FatecNeoHorizon/API_5S/wiki/_new
+### Estrutura do Commit
+
+O padrão segue a estrutura: `<tipo>(#ID-DA-ISSUE): <Mensagem>`
+
+**Exemplo simples**
+```plaintext
+<tipo>(#id-da-issue): Adiciona classe de exemplo
+```
+
+**Exemplo completo**
+```plaintext
+<tipo>(#id-da-issue): Adiciona classe de exemplo
+- Adiciona método x para ação y
+- Adiciona método y para ação x
+```
+
 ---
 
-### 2.5 Garantia de Rastreabilidade e Ciclicidade
+### 2.5 Diretrizes de Commit
+
+- Use **linguagem no imperativo** no cabeçalho do *commit* (ex: "**Adiciona**", "**Corrige**").
+- Associe o *commit* a uma *issue* existente **(#id)**.
+- Faça **commits atômicos** (uma única alteração ou propósito por commit).
+- Escreva a mensagem de commit em **Português Brasileiro**.
+- **Corpo do Commit (Opcional):** Use-o para detalhar o **contexto** e o **porquê** da alteração.
+
+#### Tipos de Commit Aceitáveis (*Conventional Commits*)
+
+| Tipo       | Descrição                                             |
+|:-----------|:-----------------------------------------------------|
+| `feat`     | Nova funcionalidade.                                 |
+| `fix`      | Correção de bug.                                     | 
+| `docs`     | Alterações na documentação.                          |
+| `refactor` | Refatoração de código sem mudança de comportamento.  |
+| `style`    | Estilo/formatação de código.                         |
+| `test`     | Adição ou alteração de testes.                       |
+| `chore`    | Configuração/manutenção de builds ou ferramentas.    |
+| `cleanup`  | Remoção de código comentado/não utilizado.           |
+| `remove`   | Exclusão de arquivos ou funcionalidades.             |
+| `ci`       | Alterações em configurações de Integração Contínua.  |
+
+---
+
+### 2.6 Nomeclatura de Branches
+
+Padronizar a nomenclatura das branches visa a consistência e rastreabilidade.
+
+| Tipo         | Uso                                       |
+|:-------------|:------------------------------------------|
+| `feat/`      | Desenvolvimento de novas funcionalidades. |
+| `bugfix/`    | Correções de bugs de rotina.              |
+| `hotfix/`    | Correções urgentes (branch principal).    |
+| `refactor/`  | Refatoração de código.                    |
+
+**Estrutura padrão:**
+```plaintext
+<tipo>/(#ID-DA-ISSUE)-titulo-da-issue
+```
+---
+
+## 3 Garantia de Rastreabilidade e Ciclicidade
 
 O processo garante:
 
 - **Rastreabilidade ponta a ponta:** Requisito → User Story → Task → Código.
-- **Validação contínua:** conferência via testes, code review e monitoramento em produção.
 - **Auditoria:** histórico completo de mudanças, justificativas e responsáveis.
 - **Ciclicidade:** feedback do monitoramento em produção alimenta novas User Stories ou ajustes nos requisitos existentes.
 
