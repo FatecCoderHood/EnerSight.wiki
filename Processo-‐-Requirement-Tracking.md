@@ -1,54 +1,105 @@
-# Template de Documentação – Processo | Equipe Neo Horizon
-
-## Introdução
-
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
+# Rastreabilidade de Requisitos
 
 ---
 
-## 1. Dimensão: **Processo**
+## 1. Introdução
 
-### 1.1 Fluxo de Trabalho
+Este documento descreve a função **Rastreabilidade de Requisitos** dentro do ambiente DevOps da **Equipe Neo Horizon**.
 
-* **Descrição:**
-  Detalhar as etapas que compõem o fluxo de trabalho da função.
+O objetivo é detalhar o processo de rastreabilidade no projeto, assegurando que requisitos funcionais, não funcionais, técnicos e de negócio sejam acompanhados desde sua definição até a validação.
 
----
+No contexto DevOps, a rastreabilidade conecta backlog, código, testes e monitoramento em produção, permitindo acompanhamento contínuo das entregas.
 
-### 1.2 Tecnologias
+**Critérios de sucesso:**
 
-* **Descrição:**
-  Listar as ferramentas, frameworks e integrações utilizadas na função.
-
-* **Finalidade:**
-  Explicar o propósito de cada tecnologia dentro do processo.
-
-* **Justificativa:**
-  Descrever por que as tecnologias foram escolhidas e como contribuem para automação, integração, qualidade ou monitoramento.
-
-* **Critérios de aceite:**
-
-  * Ferramentas padronizadas e homologadas pela equipe.
-  * Integrações estáveis e documentadas.
+- Cada requisito deve possuir identificação única.
+- Estar ligado a artefatos do ciclo de vida (issue, commit, PR, teste, entrega, monitoramento).
+- Ser validado continuamente durante o processo de desenvolvimento e operação.
 
 ---
 
-### 1.3 Implementação
+## 2. Processo de Rastreabilidade de Requisitos
 
-* **Descrição:**
-  Descrever como as entregas são disponibilizadas e validadas dentro do ambiente da equipe, garantindo que estejam prontas para uso e alinhadas aos padrões definidos.
+### 2.1 Levantamento e Priorização dos Requisitos
 
-* **Critérios de aceite:**
+O processo inicia-se pelo levantamento dos **Requisitos Funcionais e Não Funcionais**, que descrevem as necessidades detalhadas do sistema.
 
-  * Entregas concluídas conforme os requisitos estabelecidos.
-  * Validação de funcionamento e conformidade realizada.
-  * Disponibilização documentada e rastreável.
+Esses requisitos são:
+
+- **Validados e priorizados** pelo Product Owner, garantindo foco nas funcionalidades de maior valor.
+- **Documentados** em repositório próprio, detalhando a descrição do requisito, stakeholders impactados e justificativas de negócio.
+
+---
+
+### 2.2 Conversão de Requisitos em Itens de Backlog
+
+Após validados, os requisitos são **convertidos em User Stories**, que descrevem a necessidade sob a ótica do usuário final.
+
+- Cada Requisito recebe um ID único, no padrão NH-RF-001, onde NH é o nome do projeto, RF se refere a requisito funcional (RNF para requisito não funcional) e seu respectivo número.
+- Os requisitos podem ser acessados pelo cliente pelo link no repositório de documentação: https://github.com/FatecNeoHorizon/API_5SEM_DOCS
+- Cada **Requisito → User Story → Task** é vinculado, garantindo rastreabilidade completa desde a necessidade até a implementação.
+- Essa abordagem mantém a rastreabilidade **vertical** (do requisito ao código) e **horizontal** (entre histórias relacionadas).
+
+<h2 id="requisitos-funcionais">Requisitos Funcionais (RFs)</h2>
+
+| ID | Requisito | Descrição | User Stories Relacionadas |
+|---|---|---|---|
+| `NH-RF-001` | Painel de Carga de Trabalho Individual | O sistema deve exibir para o usuário logado uma visão de todos os cards atribuídos a ele, agrupados por projeto. O usuário deve ser capaz de ver a quantidade de cards em cada status, facilitando o acompanhamento do seu progresso pessoal em cada projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-001) |
+| `NH-RF-002` | Relatório de Desempenho do Time | O sistema deverá permitir que um Líder de Equipe visualize a carga de trabalho de seu time. O relatório deverá exibir o número de cards atribuídos a cada membro e a quantidade de horas utilizadas por eles, com a possibilidade de filtrar por projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-003) |
+| `NH-RF-003` | Painel de Visão Geral do Projeto e Custos | O sistema deverá exibir para usuários com nível de acesso de "Gerente de Projeto" um painel com a quantidade total de cards por status para um projeto selecionado. O sistema também deverá exibir o tempo médio de ciclo (tempo entre criação e finalização) para as tarefas do projeto, além dos custos do projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-003) |
+| `NH-RF-004` | Relatório de Atividades por Período | O sistema deverá apresentar um relatório consolidado que exibe a quantidade de cards criados, movidos ou concluídos em períodos pré-definidos (dia, semana, mês ou ano). A visualização deverá permitir a quebra das atividades por desenvolvedor e por projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-004) |
+| `NH-RF-005` | Identificação de Bugs e Retrabalhos | O sistema deverá identificar e contabilizar a quantidade de cards do tipo "bug". Um relatório com o total de bugs por projeto e por desenvolvedor deverá ser visível para gestores. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-005) |
+| `NH-RF-006` | Sistema de Controle de Acesso | O sistema deverá implementar três níveis de permissão (Membro de Equipe, Líder de Equipe e Gerente de Projeto) que limitam a visualização dos dados. As permissões deverão ser aplicadas em todos os painéis e relatórios, garantindo que cada usuário visualize apenas as informações pertinentes às suas responsabilidades e aos projetos que ele gerencia. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-006) |
+| `NH-RF-007` | Relatório de Horas por Módulo | O sistema deverá disponibilizar um relatório que apresente a quantidade de horas registradas nos módulos Épico, Produto e Entregável. O objetivo é permitir que o usuário tenha acesso a essas informações de forma clara e organizada, apoiando a análise de esforço e acompanhamento do progresso dos projetos. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-007) |
+
+<h2 id="requisitos-nao-funcionais">Requisitos Não Funcionais (RFs)</h2>
+
+| ID | Requisito | Descrição | User Stories Relacionadas |
+|---|---|---|---|
+| `NH-RNF-001` | Documentação Técnica | A API desenvolvida para se conectar com o Jira deverá ser documentada de forma clara, utilizando ferramentas padrão da indústria, como o Swagger. A documentação deve incluir os endpoints, métodos, parâmetros e exemplos de requisições. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RNF-001) |
+| `NH-RNF-002` | Usabilidade | A interface do usuário deve ser intuitiva e limpa, garantindo uma boa experiência de uso para todos os perfis (Membro de Equipe, Líder e Gerente). | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RNF-002) |
+| `NH-RNF-003` | Modelagem do Banco de Dados | O sistema deverá contar com uma modelagem de banco de dados relacional otimizada, garantindo integridade referencial, desempenho nas consultas e escalabilidade. A modelagem deverá considerar normalização, chaves estrangeiras, índices e histórico de movimentações dos cards para o cálculo de indicadores como tempo de execução e retrabalho. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RNF-003) | 
 
 ---
 
-### 1.4 Testes
+### 2.3 Gestão no GitHub Kanban e Zube
 
-* **Descrição:**
-  Explicar os tipos de testes aplicados (unitários, integração, regressão, performance, etc.) e como são executados.
+A gestão do processo de desenvolvimento é feita em duas camadas:
+
+**GitHub Projects (Kanban):**
+
+- Cada **User Story** está associada a um ou mais requisitos.
+- Cada User Story possui **Issues**, que seguem a nomenclatura:  
+  `[NH-US-001] Criar wireframes das telas principais do sistema`
+- **Board Kanban** com colunas representando o fluxo do trabalho:
+  - **Backlog:** Issues futuras, não pertencentes à Sprint vigente.
+  - **To Do:** Issues da Sprint vigente, ainda não iniciadas.
+  - **In Progress:** Issues da Sprint vigente em desenvolvimento.
+  - **In Review:** Issues da Sprint vigente em revisão pelo time.
+  - **Done (Sprint):** Issues da Sprint vigente revisadas e aprovadas.
+  - **Done (All):** Issues revisadas e aprovadas do projeto todo.
+
+**Zube:**
+
+- Integrado ao GitHub, espelha automaticamente o estado das issues.
+- Permite acompanhamento de métricas, burndown charts e evolução do backlog sem manipulação manual.
 
 ---
+
+### 2.4 Integração com GitHub (Código e Versionamento)
+
+- **Branches e commits** são nomeados com os IDs das issues:  
+  Ex.: `feat/issue-23-visualizar-horas`
+- **Pull Requests** vinculam alterações à issue original, garantindo rastreabilidade direta entre código e requisito.
+https://github.com/FatecNeoHorizon/API_5S/wiki/_new
+---
+
+### 2.5 Garantia de Rastreabilidade e Ciclicidade
+
+O processo garante:
+
+- **Rastreabilidade ponta a ponta:** Requisito → User Story → Task → Código.
+- **Validação contínua:** conferência via testes, code review e monitoramento em produção.
+- **Auditoria:** histórico completo de mudanças, justificativas e responsáveis.
+- **Ciclicidade:** feedback do monitoramento em produção alimenta novas User Stories ou ajustes nos requisitos existentes.
+
