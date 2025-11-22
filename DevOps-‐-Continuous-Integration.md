@@ -26,13 +26,11 @@ A prática de Continuous Integration permite os seguintes benefícios, sendo de 
 
 <a id="secao2"></a>
 
-## 2. Processo de Práticas de CI
+## 2 Construção de Pipelines
 
-### 2.1 Construção de Pipelines
-
-- 1 Pipeline que compila e executa os testes. Ativado em cada commit.
+- 1 Pipeline que compila e executa os testes. Ativado em cada push.
   * Assim se o código commitado apresentar erro em algum teste, o dev já ficará ciente do erro e já poderá arrumá-lo imediatamente
-- 1 Pipeline para realizar o deploy da aplicação. Ativado em cada PR para a main.
+- 1 Pipeline ativado em cada PR para a main ou branches intermediárias que também realizar o deploy da aplicação. Se não houver erros na execução do deploy, a PR é aprovada e mergeada automaticamente
   * Além de já garantir que não haja erros de testes com a pipeline anterior. Já garante-se que não seja commitado nada para a main que apresente algum erro de build ou na hora de subir a aplicação para produção
 - 1 Pipeline de integração com o SonarQube
   * Pipeline exclusiva para atender o requisito da matéria de Laboratório de Banco de Dados V
@@ -41,6 +39,5 @@ Logo, serão 3 pipelines por repositório (Back, Front, ETL). Totalizando 9 pipe
 
 ### 2.2 Estratégias adotadas com a implementação do processo de CI
 
-- Para aprovar as Pull Requests o reviewer precisa apenas validar se as etapas de build e testes foram executadas sem erro. Se não houve erros a PR pode ser aprovada. Diminuindo o tempo que leva para mergear os commits na main.
-- Deve-se apenas commitar testes que já estejam rodando. Em casos de testes de integração de features ainda não finalizadas, deve-se utilizar testes com dados mockados
+- Deve-se apenas commitar testes que já estejam rodando. Em casos de testes de integração de features ainda não finalizadas, deve-se usar as branches intermediárias. Evitando que a main possua código não testado.
 
