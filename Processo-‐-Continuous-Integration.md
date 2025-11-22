@@ -2,7 +2,7 @@
 
 ## Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
+Este documento descreve a função **CI - Conitnuous Integratrion** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
 
 ---
 
@@ -11,25 +11,24 @@ Este documento descreve a função **[Nome da Função – ex.: QA, Database, Mo
 ### 1.1 Fluxo de Trabalho
 
 * **Descrição:**
-  Detalhar as etapas que compõem o fluxo de trabalho da função.
+  Para o processo de CI da Equipe Neo Horizon, existem essencialmente 3 fluxos de trabalhos. Um para validação de compilação e testes a todo push, independente da branch. Um que também realiza o deploy ao abrir PRs, e for fim um fluxo de integração com o SonarQube. 
 
 ---
 
 ### 1.2 Tecnologias
 
 * **Descrição:**
-  Listar as ferramentas, frameworks e integrações utilizadas na função.
+  Para a implementação do CI, foi utilizado apenas o GIthub Actions
 
 * **Finalidade:**
-  Explicar o propósito de cada tecnologia dentro do processo.
+  O Github Actions permite a criação de fluxos já integrados com as features que usamos no próprio Github durante o desenvolvimento do projeto.
 
 * **Justificativa:**
-  Descrever por que as tecnologias foram escolhidas e como contribuem para automação, integração, qualidade ou monitoramento.
+  Foi escolhido o Github Actions para o processo inteiro de CI da equipe pois nosso time já tinha experiência com a tecnologia ao implementar a integração com o SonarQube, requisito da matéria de Laboratório de Desenvolvimento de Banco de Dados V
 
 * **Critérios de aceite:**
 
-  * Ferramentas padronizadas e homologadas pela equipe.
-  * Integrações estáveis e documentadas.
+  * Passos de CI executados e validados corretamente
 
 ---
 
@@ -40,15 +39,8 @@ Este documento descreve a função **[Nome da Função – ex.: QA, Database, Mo
 
 * **Critérios de aceite:**
 
-  * Entregas concluídas conforme os requisitos estabelecidos.
-  * Validação de funcionamento e conformidade realizada.
+  * Garantir que ao abrir alguma PR, todos os testes da branch estejam finalizados
+  * Não subir para a branch main código quebrado ou código que foi testado, neste caso deve-se utilizar de branches intermediárias.
   * Disponibilização documentada e rastreável.
-
----
-
-### 1.4 Testes
-
-* **Descrição:**
-  Explicar os tipos de testes aplicados (unitários, integração, regressão, performance, etc.) e como são executados.
 
 ---
