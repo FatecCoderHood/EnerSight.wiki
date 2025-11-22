@@ -26,37 +26,6 @@ Qualidade é responsabilidade do time todo: **PO define critérios de aceite**, 
 
 ---
 
-## 3. Fluxo Completo: Do Planejamento até Produção
-
-O processo **não começa no commit**. Começa muito antes, no planejamento Scrum, envolvendo gestão de backlog, execução e monitoramento contínuo.
-
-```mermaid
-graph TD;
-    Planejamento[📋 Planejamento / Backlog / Critérios de Aceite]
-    Dev[👨‍💻 Desenvolvimento em Branch - tests + lint]
-    PR[🔄 Pull Request / Code Review]
-    CI[⚙️ CI: Build + SonarQube + Testes Automatizados]
-    ValManual[👀 Validação Manual / Exploratório - QA/Dev/PO]
-    PerfSec[⚡ Testes de Performance & Segurança]
-    AprovaPO[✨ Aprovação PO / Release Decision]
-    DeployProd[📊 Deploy em Produção]
-    Monitor[📈 Monitoramento & Feedback]
-    Backlog[🔄 Feed p/ Backlog - bugs/ajustes/priorizações]
-
-    Planejamento --> Dev
-    Dev --> PR
-    PR --> CI
-    CI --> ValManual
-    ValManual --> PerfSec
-    PerfSec --> AprovaPO
-    AprovaPO --> DeployProd
-    DeployProd --> Monitor
-    Monitor --> Backlog
-    Backlog --> Planejamento
-```
-
----
-
 ## 4. Etapas Detalhadas
 
 ### 4.1 Planejamento (PO + Devs + SM)
