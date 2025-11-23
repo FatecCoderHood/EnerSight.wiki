@@ -1,73 +1,40 @@
-# 1. Introdução
+## 1. Introdução
 
-Este documento apresenta a função de Database no ambiente DevOps da Equipe Neo Horizon, assegurando consistência, clareza e facilidade de manutenção das estruturas do Data Warehouse (DW). O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas, em conformidade com o padrão de documentação definido no GitWiki.
+Este documento descreve a função Database dentro do processo de Continuous Integration (CI) no ambiente DevOps da Equipe Neo Horizon.
+
+O objetivo é detalhar práticas, atividades e ferramentas utilizadas para garantir que o banco de dados (Data Warehouse) passe por versionamento, auditoria e integrações estáveis durante o fluxo contínuo de desenvolvimento até a entrega.
+
+No contexto do DevOps, a Integração Contínua assegura que as migrações do banco de dados sejam aplicadas de forma automática, padronizada e rastreável em todos os ambientes, mantendo alinhamento com backend, frontend e ETL.
+
+<a id="secao1"></a>
+
+### 1.1 Definição de Conceitos e Benefícios do Versionamento do Database
+
+Dentro da função de Database, o processo de Integração Contínua apoia o controle, a evolução e a estabilidade das estruturas do banco de dados. Isso garante que todas as mudanças de schema, modelagem e Data Warehouse sejam integradas ao projeto de forma consistente e previsível.
+
+Principais benefícios:
+- Rastreabilidade completa das mudanças estruturais do banco.
+- Padronização das versões do schema relacional e do Data Warehouse.
+- Automação das alterações utilizando Liquibase para aplicar migrações.
+- Redução de erros manuais, evitando divergências entre ambientes.
+- Evolução segura do modelo estrela e das tabelas operacionais.
+- Consistência entre equipes, já que backend, frontend e ETL consomem estruturas alinhadas.
+
+---
 
 <a id="secao2"></a>
 
-# 2. Seção: **DevOps**
+## 2. Database em DevOps 
 
-## 2.1 **Visão Geral**  
-   O DevOps deste projeto foi concebido para garantir controle das mudanças, padronização e integração estável do Data Warehouse (DW).  
-   
-###  **Conceito aplicado**  
-  - **Controle de versões do DW**: As modificações realizadas nas estruturas do DW são registradas manualmente, permitindo rastreabilidade e acompanhamento da evolução ao longo do tempo.
+### 2.1 Conceitos
+As atividades relacionadas ao banco de dados são organizadas em fluxos automatizados que promovem confiabilidade, repetibilidade e padronização das mudanças.
 
-  - **Integração e compatibilidade**: A documentação das versões assegura que o DW permaneça alinhado com os demais sistemas — front-end, back-end e fluxos de ETL — evitando conflitos e garantindo consistência no ambiente.
+- **Pipeline de versionamento das estruturas:** Aplica automaticamente todas as alterações registradas em changelogs Liquibase, garantindo que as versões sejam validadas e documentadas.
+- **Pipeline de alinhamento entre modelos:** Assegura que o banco relacional e o Data Warehouse evoluam juntos conforme as entregas das sprints, incluindo aplicação de DDLs e validação do modelo estrela.
+- **Pipeline de consistência das versões:** Mantém histórico e repetibilidade por meio de arquivos YAML e scripts versionados, garantindo que qualquer ambiente possa ser replicado com fidelidade.
 
-### **Objetivo**
-Controlar as mudanças no DW com precisão, permitindo reversão, rastreabilidade e auditoria de versões, sem comprometer outros componentes da aplicação.
+### 2.2 Implementação
 
-### **Implementação**
-
-**Sprint 1:** Scripts aplicados manualmente, com gerenciamento via branches.  
-**Sprint 2:** -  
-**Sprint 3:** -
-
-### **Desafios e soluções:**
-
-- **Desafio:** - 
-  - **Solução:** -
-
-- **Desafio:** - 
-  - **Solução:** -
-
-### Justificativas
-
-...
-
-### Decisões de arquitetura
-...
-
----
-
-<a id="secao3"></a>
-
-# 3. Seção: **Produto**
-
-### Regras de Desenvolvimento
-
-- Todas as alterações devem ser versionadas obrigatoriamente.
-- Utilizando uma convenção de nomes padronizada, como `v1.0.sql`.
-
-### Solução do Produto
-
-O Data Warehouse foi estruturado para consolidar informações de diversas origens do sistema, convertendo-as em modelos de análise mais eficientes, com foco no desempenho e na rastreabilidade.
-
-### Diagrama de arquitetura e compatibilidades
-
-> Versão V1.0 | Data do deploy: 28/09/2025
-
-* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/Data%20Warehouse/V1.0/BancoModelagem.png">Diagrama Estrela</a>
-* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/script_sql.txt">Script SQL</a>
-* <a href="https://github.com/FatecNeoHorizon/API_5S/blob/sprint-1/docs/Data%20Warehouse/V1.0/script_tabelas.txt">Insert SQL</a>
-* <a href="https://github.com/FatecNeoHorizon/API_5S/tree/sprint-1/docs/wireframe">Wireframe</a>
-* <a href="https://github.com/FatecNeoHorizon/API_5SEM_FRONTEND/tree/sprint-1">Front-end</a>
-* <a href="https://github.com/FatecNeoHorizon/API_5SEM_BACKEND/tree/sprint-1">Back-end</a>
-
----
-
-<a id="secao3"></a>
-
-# 4. Seção: **Resultados**
-
-### Resultados
+- Somente devem ser commitados testes já validados e executando corretamente.
+- Testes de integração relacionados a features ainda não finalizadas devem ser mantidos em branches intermediárias.
+- A branch main deve permanecer sempre estável e sempre com código testado.
