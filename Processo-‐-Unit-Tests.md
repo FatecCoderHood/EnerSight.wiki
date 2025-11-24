@@ -2,53 +2,27 @@
 
 ## Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
+Este documento descreve a função **Teste Unitário** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
 
 ---
 
-## 1. Dimensão: **Processo**
+# Ferramentas
+## Ferramentas Back-End (Java Spring Boot)
 
-### 1.1 Fluxo de Trabalho
+- **JUnit 5** → framework base.  
+- **Mockito** → criação de mocks para dependências.  
 
-* **Descrição:**
-  Detalhar as etapas que compõem o fluxo de trabalho da função.
+## Ferramentas Front-End (React)
 
----
+- **Jest** → executor de testes.  
 
-### 1.2 Tecnologias
+## Ferramentas ETL (Python)
 
-* **Descrição:**
-  Listar as ferramentas, frameworks e integrações utilizadas na função.
+- **PyTest** → executor de testes.  
 
-* **Finalidade:**
-  Explicar o propósito de cada tecnologia dentro do processo.
+## Ferramentas Auxiliares
 
-* **Justificativa:**
-  Descrever por que as tecnologias foram escolhidas e como contribuem para automação, integração, qualidade ou monitoramento.
+### Extensão Análise de Cobertura
 
-* **Critérios de aceite:**
+Instalar extensão [Coverage Gutters](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) no VsCode. Seu papel é auxiliar na cobertura e validação dos testes.
 
-  * Ferramentas padronizadas e homologadas pela equipe.
-  * Integrações estáveis e documentadas.
-
----
-
-### 1.3 Implementação
-
-* **Descrição:**
-  Descrever como as entregas são disponibilizadas e validadas dentro do ambiente da equipe, garantindo que estejam prontas para uso e alinhadas aos padrões definidos.
-
-* **Critérios de aceite:**
-
-  * Entregas concluídas conforme os requisitos estabelecidos.
-  * Validação de funcionamento e conformidade realizada.
-  * Disponibilização documentada e rastreável.
-
----
-
-### 1.4 Testes
-
-* **Descrição:**
-  Explicar os tipos de testes aplicados (unitários, integração, regressão, performance, etc.) e como são executados.
-
----
