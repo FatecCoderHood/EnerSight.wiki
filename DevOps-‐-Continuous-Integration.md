@@ -4,7 +4,7 @@
 
 ## 1. Introdução
 
-Este documento descreve a função Continuous Integration dentro do ambiente DevOps da Equipe Neo Horizon.
+Este documento descreve a função Continuous Integration dentro do ambiente DevOps da Equipe CoderHood.
 
 O objetivo é detalhar práticas, atividades e ferramentas utilizadas, assegurando um ambiente de fluxo estável de commits para produção.
 
@@ -40,4 +40,3 @@ Logo, serão 3 pipelines por repositório (Back, Front, ETL). Totalizando 9 pipe
 ### 2.2 Estratégias adotadas com a implementação do processo de CI
 
 - Deve-se apenas commitar testes que já estejam rodando. Em casos de testes de integração de features ainda não finalizadas, deve-se usar as branches intermediárias. Evitando que a main possua código não testado.
-

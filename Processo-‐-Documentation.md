@@ -16,11 +16,11 @@ Em resumo, esta seção documenta **como o trabalho é executado**, **como é or
 
 ---
 
-# Template de Documentação – Processo | Equipe Neo Horizon
+# Template de Documentação – Processo | Equipe CoderHood
 
 ## Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
+Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de Processo da **Equipe CoderHood**.
 
 ---
 

@@ -1,27 +1,23 @@
-# 🧩 Wiki – Equipe Neo Horizon
+# Wiki do EnerSight — Equipe CoderHood
 
-Bem-vindo à **Wiki da Equipe Neo Horizon**!
-Este espaço tem como objetivo **centralizar toda a documentação técnica e organizacional** relacionada aos projetos e processos da equipe.
+Bem-vindo à **Wiki da Equipe CoderHood**!
+Este espaço centraliza a documentação técnica e organizacional dos processos e das práticas DevOps do produto **EnerSight**.
 
-A Wiki foi estruturada para garantir **transparência, padronização e colaboração contínua**, permitindo que qualquer membro compreenda rapidamente como cada área funciona — desde o planejamento até a entrega final.
+A Wiki foi estruturada para garantir **transparência, padronização e colaboração contínua**, permitindo que qualquer membro compreenda como cada área funciona — desde o planejamento até a entrega final.
 
 ---
 
 ## 📚 Estrutura da Wiki
 
-A documentação está dividida em **duas dimensões principais**, cada uma com suas respectivas seções:
-
+A documentação está dividida em **duas dimensões principais**:
 
 ### 🔹 DevOps
 
-* [Continuous Integration](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Continuous-Integration)
-* [Database](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Database)
-* [Deploy](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Deploy)
-* [Documentation](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Documentation)
-* [Integrated Tests](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Integrated-Tests)
-* [Quality Assurance](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Quality-Assurence)
-* [Requirement Tracking](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Requirement-Tracking)
-* [Unit Tests](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Unit-Tests)
+* [Continuous Integration](https://github.com/FatecCoderHood/EnerSight/wiki/DevOps-‐-Continuous-Integration)
+* [Deploy](https://github.com/FatecCoderHood/EnerSight/wiki/DevOps-‐-Deploy)
+* [Documentation](https://github.com/FatecCoderHood/EnerSight/wiki/DevOps-‐-Documentation)
+* [Requirement Tracking](https://github.com/FatecCoderHood/EnerSight/wiki/DevOps-‐-Requirement-Tracking)
+* [Unit Tests](https://github.com/FatecCoderHood/EnerSight/wiki/DevOps-‐-Unit-Tests)
 
 ---
 
@@ -29,24 +25,19 @@ A documentação está dividida em **duas dimensões principais**, cada uma com 
 
 Foco em metodologias, boas práticas e controle de qualidade no fluxo de desenvolvimento.
 
-* [Continuous Integration](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Continuous-Integration)
-* [Database](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Database)
-* [Deploy](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Deploy)
-* [Documentation](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Documentation)
-* [Integrated Tests](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Integrated-Tests)
-* [Quality Assurance](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Quality-Assurence)
-* [Requirement Tracking](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Requirement-Tracking)
-* [Unit Tests](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Unit-Tests)
-
-* [Padrões de Desenvolvimento](https://github.com/FatecNeoHorizon/API_5S/wiki/Padrões-de-Desenvolvimento)
+* [Continuous Integration](https://github.com/FatecCoderHood/EnerSight/wiki/Processo-‐-Continuous-Integration)
+* [Deploy](https://github.com/FatecCoderHood/EnerSight/wiki/Processo-‐-Deploy)
+* [Documentation](https://github.com/FatecCoderHood/EnerSight/wiki/Processo-‐-Documentation)
+* [Requirement Tracking](https://github.com/FatecCoderHood/EnerSight/wiki/Processo-‐-Requirement-Tracking)
+* [Unit Tests](https://github.com/FatecCoderHood/EnerSight/wiki/Processo-‐-Unit-Tests)
 
 ---
 
-## 🟦 Dimensão de Produto
+## 🟦 Documentação de Produto
 
-A documentação referente à **Dimensão de Produto**, incluindo especificações funcionais, requisitos aprovados, protótipos, wireframes, user stories e qualquer material voltado ao entendimento do produto final, **não fica na Wiki**.
+A documentação do produto **EnerSight** — incluindo especificações funcionais, requisitos aprovados, protótipos, wireframes, user stories e materiais voltados ao entendimento do produto — **não fica na Wiki**.
 
-📌 **Toda documentação de Produto deve ser armazenada no repositório `docs` do projeto**, garantindo que o cliente e stakeholders tenham acesso fácil e organizado ao conteúdo entregue.
+📌 **Toda documentação de Produto deve ser armazenada no diretório `docs` do projeto**, garantindo que o cliente e os stakeholders tenham acesso fácil e organizado ao conteúdo entregue.
 
 ---
 
@@ -54,7 +45,7 @@ A documentação referente à **Dimensão de Produto**, incluindo especificaçõ
 
 Seguindo o mesmo padrão da Dimensão de Produto:
 
-📌 **Toda documentação preparada para o cliente — manuais, guias, padrões, diagramas, wireframes, scripts de banco, entregáveis e artefatos finais — deve ser colocada no repositório [docs](https://github.com/FatecNeoHorizon/API_5SEM_DOCS).**
+📌 **Toda documentação preparada para o cliente — manuais, guias, padrões, diagramas, wireframes, scripts de banco, entregáveis e artefatos finais — deve ser colocada no diretório [docs](https://github.com/FatecCoderHood/EnerSight/tree/release/docs).**
 
 A Wiki permanece focada apenas em **como a equipe trabalha** (processos e DevOps), enquanto o repositório `docs` armazena **o que é entregue ao cliente**.
 
@@ -68,8 +59,8 @@ A Wiki permanece focada apenas em **como a equipe trabalha** (processos e DevOps
 
 ### 📄 Padrão de Documentação
 
-Todos os documentos seguem o **Padrão de Documentação da Equipe Neo Horizon**, descrito na página:
+Todos os documentos seguem o **Padrão de Documentação da Equipe CoderHood**, descrito nas páginas:
 
-* [DevOps - Documentation](https://github.com/FatecNeoHorizon/API_5S/wiki/DevOps-‐-Documentation)
+* [DevOps - Documentation](https://github.com/FatecCoderHood/EnerSight/wiki/DevOps-‐-Documentation)
 
-* [Processo - Documentation](https://github.com/FatecNeoHorizon/API_5S/wiki/Processo-‐-Documentation)
+* [Processo - Documentation](https://github.com/FatecCoderHood/EnerSight/wiki/Processo-‐-Documentation)

@@ -2,7 +2,7 @@
 
 ## **Introdução**
 
-Este documento descreve a função **Deploy Automático** dentro do ambiente DevOps da Equipe **Neo Horizon**.
+Este documento descreve a função **Deploy Automático** do produto **EnerSight** dentro do ambiente DevOps da Equipe **CoderHood**.
 
 O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões técnicas relacionadas à implantação contínua (CD) dos serviços do projeto, garantindo eficiência, segurança e conformidade com as práticas de CI/CD definidas no pipeline automatizado, que agora utiliza uma arquitetura **Serverless baseada em AWS ECS Fargate**.
 
@@ -163,7 +163,7 @@ ECS Fargate já oferece **Multi-AZ** nativo.
 
 ## **Conclusão**
 
-A implementação do Deploy Automático baseada em **ECS Fargate + OIDC** revolucionou o ciclo de entrega da Equipe Neo Horizon.
+A implementação do Deploy Automático baseada em **ECS Fargate + OIDC** aprimorou o ciclo de entrega da Equipe CoderHood.
 A arquitetura serverless, aliada a práticas de segurança Zero Trust e otimização de imagens, resultou em um pipeline:
 
 * eficiente

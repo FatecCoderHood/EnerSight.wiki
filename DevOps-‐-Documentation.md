@@ -16,11 +16,11 @@ Em resumo, esta seção documenta **como a função contribui para o ciclo DevOp
 
 ---
 
-# Template de Documentação – DevOps | Equipe Neo Horizon
+# Template de Documentação – DevOps | Equipe CoderHood
 
 ## Introdução
 
-Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de DevOps da **Equipe Neo Horizon**.
+Este documento descreve a função **[Nome da Função – ex.: QA, Database, Monitoramento]** dentro da Dimensão de DevOps da **Equipe CoderHood**.
 
 ---
 

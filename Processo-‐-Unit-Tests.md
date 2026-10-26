@@ -1,8 +1,8 @@
-# Template de Documentação – Processo | Equipe Neo Horizon
+# Template de Documentação – Processo | Equipe CoderHood
 
 ## Introdução
 
-Este documento descreve a função **Teste Unitário** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
+Este documento descreve a função **Teste Unitário** dentro da Dimensão de Processo da **Equipe CoderHood**.
 
 ---
 
@@ -25,4 +25,3 @@ Este documento descreve a função **Teste Unitário** dentro da Dimensão de Pr
 ### Extensão Análise de Cobertura
 
 Instalar extensão [Coverage Gutters](https://marketplace.visualstudio.com/items?itemName=ryanluker.vscode-coverage-gutters) no VsCode. Seu papel é auxiliar na cobertura e validação dos testes.
-

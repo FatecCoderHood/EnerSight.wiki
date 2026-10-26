@@ -1,8 +1,8 @@
-# Template de Documentação – Processo | Equipe Neo Horizon
+# Template de Documentação – Processo | Equipe CoderHood
 
 ## Introdução
 
-Este documento descreve a função **CI - Conitnuous Integratrion** dentro da Dimensão de Processo da **Equipe Neo Horizon**.
+Este documento descreve a função **CI - Conitnuous Integratrion** dentro da Dimensão de Processo da **Equipe CoderHood**.
 
 ---
 
@@ -11,7 +11,7 @@ Este documento descreve a função **CI - Conitnuous Integratrion** dentro da Di
 ### 1.1 Fluxo de Trabalho
 
 * **Descrição:**
-  Para o processo de CI da Equipe Neo Horizon, existem essencialmente 3 fluxos de trabalhos. Um para validação de compilação e testes a todo push, independente da branch. Um que também realiza o deploy ao abrir PRs, e for fim um fluxo de integração com o SonarQube. 
+  Para o processo de CI da Equipe CoderHood, existem essencialmente 3 fluxos de trabalhos. Um para validação de compilação e testes a todo push, independente da branch. Um que também realiza o deploy ao abrir PRs, e for fim um fluxo de integração com o SonarQube.
 
 ---
 

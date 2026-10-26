@@ -4,7 +4,7 @@
 
 ## 1. Introdução
 
-Este documento descreve a função **Rastreabilidade de Requisitos** dentro do ambiente DevOps da **Equipe Neo Horizon**.
+Este documento descreve a função **Rastreabilidade de Requisitos** dentro do ambiente DevOps da **Equipe CoderHood**.
 
 O objetivo é detalhar o processo de rastreabilidade no projeto, assegurando que requisitos funcionais, não funcionais, técnicos e de negócio sejam acompanhados desde sua definição até a validação.
 
@@ -35,8 +35,8 @@ Esses requisitos são:
 
 Após validados, os requisitos são **convertidos em User Stories**, que descrevem a necessidade sob a ótica do usuário final.
 
-- Cada Requisito recebe um ID único, no padrão NH-RF-001, onde NH é o nome do projeto, RF se refere a requisito funcional (RNF para requisito não funcional) e seu respectivo número.
-- Os requisitos podem ser acessados pelo cliente pelo link no repositório de documentação: https://github.com/FatecNeoHorizon/API_5SEM_DOCS
+- Cada requisito recebe um ID único no padrão `ES-RF-001`, em que `ES` identifica o produto EnerSight, `RF` indica um requisito funcional (`RNF` para requisito não funcional) e os números identificam o requisito.
+- Os requisitos podem ser acessados pelo cliente pelo link no repositório de documentação: https://github.com/FatecCoderHood/EnerSight/tree/release/docs
 - Cada **Requisito → User Story → Task** é vinculado, garantindo rastreabilidade completa desde a necessidade até a implementação.
 - Essa abordagem mantém a rastreabilidade **vertical** (do requisito ao código) e **horizontal** (entre histórias relacionadas).
 
@@ -44,21 +44,21 @@ Após validados, os requisitos são **convertidos em User Stories**, que descrev
 
 | ID | Requisito | Descrição | User Stories Relacionadas |
 |---|---|---|---|
-| `NH-RF-001` | Painel de Carga de Trabalho Individual | O sistema deve exibir para o usuário logado uma visão de todos os cards atribuídos a ele, agrupados por projeto. O usuário deve ser capaz de ver a quantidade de cards em cada status, facilitando o acompanhamento do seu progresso pessoal em cada projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-001) |
-| `NH-RF-002` | Relatório de Desempenho do Time | O sistema deverá permitir que um Líder de Equipe visualize a carga de trabalho de seu time. O relatório deverá exibir o número de cards atribuídos a cada membro e a quantidade de horas utilizadas por eles, com a possibilidade de filtrar por projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-003) |
-| `NH-RF-003` | Painel de Visão Geral do Projeto e Custos | O sistema deverá exibir para usuários com nível de acesso de "Gerente de Projeto" um painel com a quantidade total de cards por status para um projeto selecionado. O sistema também deverá exibir o tempo médio de ciclo (tempo entre criação e finalização) para as tarefas do projeto, além dos custos do projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-003) |
-| `NH-RF-004` | Relatório de Atividades por Período | O sistema deverá apresentar um relatório consolidado que exibe a quantidade de cards criados, movidos ou concluídos em períodos pré-definidos (dia, semana, mês ou ano). A visualização deverá permitir a quebra das atividades por desenvolvedor e por projeto. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-004) |
-| `NH-RF-005` | Identificação de Bugs e Retrabalhos | O sistema deverá identificar e contabilizar a quantidade de cards do tipo "bug". Um relatório com o total de bugs por projeto e por desenvolvedor deverá ser visível para gestores. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-005) |
-| `NH-RF-006` | Sistema de Controle de Acesso | O sistema deverá implementar três níveis de permissão (Membro de Equipe, Líder de Equipe e Gerente de Projeto) que limitam a visualização dos dados. As permissões deverão ser aplicadas em todos os painéis e relatórios, garantindo que cada usuário visualize apenas as informações pertinentes às suas responsabilidades e aos projetos que ele gerencia. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-006) |
-| `NH-RF-007` | Relatório de Horas por Módulo | O sistema deverá disponibilizar um relatório que apresente a quantidade de horas registradas nos módulos Épico, Produto e Entregável. O objetivo é permitir que o usuário tenha acesso a essas informações de forma clara e organizada, apoiando a análise de esforço e acompanhamento do progresso dos projetos. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RF-007) |
+| `ES-RF-001` | Painel de Carga de Trabalho Individual | O sistema deve exibir para o usuário logado uma visão de todos os cards atribuídos a ele, agrupados por projeto. O usuário deve ser capaz de ver a quantidade de cards em cada status, facilitando o acompanhamento do seu progresso pessoal em cada projeto. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-001) |
+| `ES-RF-002` | Relatório de Desempenho do Time | O sistema deverá permitir que um Líder de Equipe visualize a carga de trabalho de seu time. O relatório deverá exibir o número de cards atribuídos a cada membro e a quantidade de horas utilizadas por eles, com a possibilidade de filtrar por projeto. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-002) |
+| `ES-RF-003` | Painel de Visão Geral do Projeto e Custos | O sistema deverá exibir para usuários com nível de acesso de "Gerente de Projeto" um painel com a quantidade total de cards por status para um projeto selecionado. O sistema também deverá exibir o tempo médio de ciclo (tempo entre criação e finalização) para as tarefas do projeto, além dos custos do projeto. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-003) |
+| `ES-RF-004` | Relatório de Atividades por Período | O sistema deverá apresentar um relatório consolidado que exibe a quantidade de cards criados, movidos ou concluídos em períodos pré-definidos (dia, semana, mês ou ano). A visualização deverá permitir a quebra das atividades por desenvolvedor e por projeto. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-004) |
+| `ES-RF-005` | Identificação de Bugs e Retrabalhos | O sistema deverá identificar e contabilizar a quantidade de cards do tipo "bug". Um relatório com o total de bugs por projeto e por desenvolvedor deverá ser visível para gestores. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-005) |
+| `ES-RF-006` | Sistema de Controle de Acesso | O sistema deverá implementar três níveis de permissão (Membro de Equipe, Líder de Equipe e Gerente de Projeto) que limitam a visualização dos dados. As permissões deverão ser aplicadas em todos os painéis e relatórios, garantindo que cada usuário visualize apenas as informações pertinentes às suas responsabilidades e aos projetos que ele gerencia. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-006) |
+| `ES-RF-007` | Relatório de Horas por Módulo | O sistema deverá disponibilizar um relatório que apresente a quantidade de horas registradas nos módulos Épico, Produto e Entregável. O objetivo é permitir que o usuário tenha acesso a essas informações de forma clara e organizada, apoiando a análise de esforço e acompanhamento do progresso dos projetos. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RF-007) |
 
 <h2 id="requisitos-nao-funcionais">Requisitos Não Funcionais (RFs)</h2>
 
 | ID | Requisito | Descrição | User Stories Relacionadas |
 |---|---|---|---|
-| `NH-RNF-001` | Documentação Técnica | A API desenvolvida para se conectar com o Jira deverá ser documentada de forma clara, utilizando ferramentas padrão da indústria, como o Swagger. A documentação deve incluir os endpoints, métodos, parâmetros e exemplos de requisições. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RNF-001) |
-| `NH-RNF-002` | Usabilidade | A interface do usuário deve ser intuitiva e limpa, garantindo uma boa experiência de uso para todos os perfis (Membro de Equipe, Líder e Gerente). | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RNF-002) |
-| `NH-RNF-003` | Modelagem do Banco de Dados | O sistema deverá contar com uma modelagem de banco de dados relacional otimizada, garantindo integridade referencial, desempenho nas consultas e escalabilidade. A modelagem deverá considerar normalização, chaves estrangeiras, índices e histórico de movimentações dos cards para o cálculo de indicadores como tempo de execução e retrabalho. | [User Stories](https://github.com/FatecNeoHorizon/API_5S/issues?q=is%3Aissue%20state%3Aopen%20label%3ANH-RNF-003) | 
+| `ES-RNF-001` | Documentação Técnica | A API desenvolvida para se conectar com o Jira deverá ser documentada de forma clara, utilizando ferramentas padrão da indústria, como o Swagger. A documentação deve incluir os endpoints, métodos, parâmetros e exemplos de requisições. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RNF-001) |
+| `ES-RNF-002` | Usabilidade | A interface do usuário deve ser intuitiva e limpa, garantindo uma boa experiência de uso para todos os perfis (Membro de Equipe, Líder e Gerente). | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RNF-002) |
+| `ES-RNF-003` | Modelagem do Banco de Dados | O sistema deverá contar com uma modelagem de banco de dados relacional otimizada, garantindo integridade referencial, desempenho nas consultas e escalabilidade. A modelagem deverá considerar normalização, chaves estrangeiras, índices e histórico de movimentações dos cards para o cálculo de indicadores como tempo de execução e retrabalho. | [User Stories](https://github.com/FatecCoderHood/EnerSight/issues?q=is%3Aissue%20state%3Aopen%20label%3AES-RNF-003) |
 
 ---
 
@@ -70,7 +70,7 @@ A gestão do processo de desenvolvimento é feita em duas camadas:
 
 - Cada **User Story** está associada a um ou mais requisitos.
 - Cada User Story possui **Issues**, que seguem a nomenclatura:  
-  `[NH-US-001] Criar wireframes das telas principais do sistema`
+  `[ES-US-001] Criar wireframes das telas principais do sistema`
 - **Board Kanban** com colunas representando o fluxo do trabalho:
   - **Backlog:** Issues futuras, não pertencentes à Sprint vigente.
   - **To Do:** Issues da Sprint vigente, ainda não iniciadas.
@@ -155,4 +155,3 @@ O processo garante:
 - **Rastreabilidade ponta a ponta:** Requisito → User Story → Task → Código.
 - **Auditoria:** histórico completo de mudanças, justificativas e responsáveis.
 - **Ciclicidade:** feedback do monitoramento em produção alimenta novas User Stories ou ajustes nos requisitos existentes.
-
