@@ -1,5 +1,3 @@
-# Processo ‐ Unit Tests
-
 > **Dimensão:** Processo · **Equipe:** CoderHood  
 > **Público:** Quem desenvolve no back-end (`6_back`) ou no front-end (`6_front`)  
 > **Última verificação contra o código:** 13/11/2026 (conferido em `develop`)  
