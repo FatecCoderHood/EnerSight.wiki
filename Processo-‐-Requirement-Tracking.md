@@ -62,11 +62,11 @@ Após validados, os requisitos são **convertidos em User Stories**, que descrev
 
 ---
 
-### 2.3 Gestão no GitHub Kanban e Zube
+### 2.3 Gestão no Jira
 
-A gestão do processo de desenvolvimento é feita em duas camadas:
+A gestão do processo de desenvolvimento é feita em uma camada:
 
-**GitHub Projects (Kanban):**
+**Jira (Kanban):**
 
 - Cada **User Story** está associada a um ou mais requisitos.
 - Cada User Story possui **Issues**, que seguem a nomenclatura:  
@@ -79,10 +79,6 @@ A gestão do processo de desenvolvimento é feita em duas camadas:
   - **Done (Sprint):** Issues da Sprint vigente revisadas e aprovadas.
   - **Done (All):** Issues revisadas e aprovadas do projeto todo.
 
-**Zube:**
-
-- Integrado ao GitHub, espelha automaticamente o estado das issues.
-- Permite acompanhamento de métricas, burndown charts e evolução do backlog sem manipulação manual.
 
 ---
 
