@@ -34,7 +34,7 @@ A transição para o ECS Fargate elimina a gestão de instâncias EC2, reduzindo
 
 # **2º Seção: Produto**
 
-**Foco:** Descrição do problema e da solução proposta.
+**Foco:** As empresas de distribuição de energia elétrica operam em um ambiente altamente regulado, no qual os indicadores de qualidade do serviço afetam diretamente a conformidade regulatória, a eficiência operacional e o desempenho financeiro. Contudo, informações cruciais sobre a confiabilidade da rede, interrupções no fornecimento e perdas técnicas encontram-se, muitas vezes, dispersas em diversas fontes públicas da ANEEL, tornando a análise fragmentada, lenta e de difícil padronização.
 
 ---
 
@@ -42,7 +42,7 @@ A transição para o ECS Fargate elimina a gestão de instâncias EC2, reduzindo
 
 ### **Contexto do Problema**
 
-O projeto possui múltiplos componentes (Java Spring Boot, React, Python/ETL) que antes exigiam implantação manual em EC2, causando inconsistências e risco de erro humano.
+O projeto possui múltiplos componentes (Java Spring Boot, Vue, Python/ETL) que antes exigiam implantação manual em EC2, causando inconsistências e risco de erro humano.
 
 ### **Problema**
 
