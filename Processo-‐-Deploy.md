@@ -1000,7 +1000,7 @@ proporcionando um ciclo de vida de código mais automatizado e auditável.
 21. [Cloud data migration guide ---
     Liquibase](https://www.liquibase.com/resources/guides/cloud-data-migration-database-migration-to-the-cloud)
 
-# 📚 5.8. Fontes de Referência
+# 📚 5.8. Fontes de Referência - Preço
 
 - [AWS Fargate – Pricing](https://aws.amazon.com/fargate/pricing/) — cobrança baseada nos recursos de vCPU, memória e armazenamento alocados às tasks.
 - [AWS Elastic Load Balancing – Pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) — cobrança por horas de utilização e unidades LCU do ALB.
@@ -1010,8 +1010,5 @@ proporcionando um ciclo de vida de código mais automatizado e auditável.
 - [AWS Fargate](https://aws.amazon.com/fargate/) — execução de containers sem gerenciamento direto de servidores.
 - [Amazon ECR](https://aws.amazon.com/ecr/) — registro gerenciado de imagens Docker.
 - [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) — monitoramento, métricas, logs e alertas.
-
-> Os valores são projeções para planejamento. Antes de apresentar o orçamento definitivo, é necessário simular as configurações exatas na AWS Pricing Calculator, pois a região São Paulo tem custos superiores a muitas outras regiões.
-
 ------------------------------------------------------------------------
 
