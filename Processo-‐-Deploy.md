@@ -13,7 +13,7 @@ central para gerenciar a aplicação hospedada no **AWS ECS Fargate**,
 composta por dois containers:
 
 -   **Backend:** Java / Spring Boot
--   **Frontend:** React / Nginx
+-   **Frontend:** Vue / Nginx
 
 A infraestrutura utiliza **Amazon ECR** para armazenamento das imagens
 Docker e **Amazon RDS PostgreSQL** para persistência dos dados.
@@ -97,7 +97,7 @@ Fluxo esperado:
                                                           Service
 
   Frontend          `frontend-ci.yml`   Merge para `main` ECR Frontend,
-  (React/Nginx)                                           container
+  (Vue/Nginx)                                             container
                                                           Frontend na Task
                                                           Definition, ECS
                                                           Service
@@ -117,7 +117,7 @@ Regras de Listener sugeridas:
 1.  **Backend API:** caminhos como `/api/*` direcionados ao Target Group
     do Spring Boot (porta `8080`).
 2.  **Frontend:** regra padrão direcionada ao Target Group do Nginx
-    (porta `80`), que serve a SPA React.
+    (porta `80`), que serve o SPA Vue.
 
 Essa configuração mantém a separação lógica entre os componentes e
 centraliza o roteamento no ALB.
@@ -315,9 +315,9 @@ O Multi-Stage Build reduz o tamanho da imagem final, diminui o tempo de
 pull pelo Fargate e remove ferramentas de desenvolvimento que não são
 necessárias em produção.
 
-### 3.2. Frontend (React/Nginx)
+### 3.2. Frontend (Vue/Nginx)
 
-Após o build, a aplicação React é composta por arquivos estáticos. O
+Após o build, a aplicação Vue é composta por arquivos estáticos. O
 Nginx pode servir esses arquivos em produção, sem incluir Node.js e as
 dependências de build na imagem final.
 
@@ -337,7 +337,7 @@ dependências de build na imagem final.
 Exemplo de Dockerfile:
 
 ``` dockerfile
-# Estágio 1: Build da aplicação React
+# Estágio 1: Build da aplicação Vue
 FROM node:18-alpine AS build
 WORKDIR /app
 
@@ -357,7 +357,7 @@ EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 ```
 
-> Dependendo da versão e configuração do React, o diretório de build
+> Dependendo da versão e configuração do Vue, o diretório de build
 > pode ser `build` ou `dist`. Ajuste o Dockerfile conforme o projeto.
 
 Essa estratégia evita que a imagem de produção contenha dependências de
@@ -440,7 +440,7 @@ commit.
 
 ------------------------------------------------------------------------
 
-## 5. Pipeline de CI/CD: Frontend (React/Nginx)
+## 5. Pipeline de CI/CD: Frontend (Vue/Nginx)
 
 A pipeline do Frontend (`frontend-ci.yml`) é mais simples, pois não
 possui etapa de migração de banco de dados.
@@ -459,7 +459,7 @@ Assumir a IAM Role configurada utilizando credenciais temporárias.
 
 #### 5.2.2. Build, Tag e Push da Imagem ECR
 
-1.  Construir a imagem com o Dockerfile Multi-Stage React/Nginx.
+1.  Construir a imagem com o Dockerfile Multi-Stage Vue/Nginx.
 2.  Identificar a imagem com o SHA do commit.
 3.  Enviar a imagem ao repositório ECR do Frontend.
 
@@ -484,7 +484,7 @@ renderizar uma nova revisão.
 ### 5.3. Comparativo dos Workflows
 
   -----------------------------------------------------------------------------
-  Etapa                   Backend (Java/Spring Boot) Frontend (React/Nginx)
+  Etapa                   Backend (Java/Spring Boot) Frontend (Vue/Nginx)
   ----------------------- -------------------------- --------------------------
   Autenticação            OIDC, sem chaves estáticas OIDC, sem chaves estáticas
 
@@ -560,7 +560,7 @@ equilibrar velocidade de deployment e confiabilidade.
   Boot)                          (Fargate)                              
 
   Frontend                    80 IP          `tg-frontend`   Regra                  99
-  (React/Nginx)                  (Fargate)                   padrão     
+  (Vue/Nginx)                    (Fargate)                   padrão     
                                                              `/*`       
   ------------------------------------------------------------------------------------
 
@@ -696,10 +696,10 @@ proporcionando um ciclo de vida de código mais automatizado e auditável.
     Docs](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/)
 13. [Creating Docker images with Spring Boot ---
     Spring](https://spring.io/blog/2020/01/27/creating-docker-images-with-spring-boot-2-3-0-m1/)
-14. [Dockerizing a React App with Nginx, using multi-stage builds ---
-    GitHub](https://github.com/bahachammakhi/docker-react-nginx-blog)
-15. [How to Dockerize a React App --- Docker
-    Blog](https://www.docker.com/blog/how-to-dockerize-a-react-app/)
+14. [Dockerizing a VueApp with Nginx, using multi-stage builds ---
+    GitHub](https://github.com/bahachammakhi/docker-Vue-nginx-blog)
+15. [How to Dockerize a Vue App --- Docker
+    Blog](https://www.docker.com/blog/how-to-dockerize-a-Vue-app/)
 16. [GitHub Action to build and push Docker images with Buildx ---
     GitHub](https://github.com/docker/build-push-action)
 17. [Optimizing Deployments: Decoupled Liquibase Migrations ---
