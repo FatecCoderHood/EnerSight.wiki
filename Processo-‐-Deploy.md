@@ -637,9 +637,9 @@ updates e ajuda a manter a consistência entre código e banco de dados.
 ------------------------------------------------------------------------
 
 
-# 🧩 5. Proposta Técnica de Infraestrutura — AWS ECS
+# 🧩 8. Proposta Técnica de Infraestrutura — AWS ECS
 
-## 5.1. Arquitetura Proposta
+## 8.1. Arquitetura Proposta
 
 A proposta de infraestrutura do EnerSight utiliza o Amazon ECS (Elastic Container Service) com AWS Fargate para execução dos containers da aplicação, permitindo escalabilidade horizontal, isolamento de serviços e redução da necessidade de gerenciamento direto de servidores.
 
@@ -655,7 +655,7 @@ A arquitetura é composta por:
 - **AWS Secrets Manager:** armazenamento seguro de credenciais e secrets.
 - **Amazon CloudWatch:** monitoramento, logs e métricas.
 
-### 5.1.1. Fluxo da Arquitetura
+### 8.1.1. Fluxo da Arquitetura
 
 ```mermaid
 flowchart TD
@@ -681,7 +681,7 @@ flowchart TD
     D --> M
 ```
 
-### 5.1.2. Responsabilidade dos Componentes
+### 8.1.2. Responsabilidade dos Componentes
 
 | Componente | Responsabilidade |
 |---|---|
@@ -697,7 +697,7 @@ flowchart TD
 
 ---
 
-# 🟢 5.2. Cenário 1 — Produção Inicial (até 30 usuários simultâneos)
+# 🟢 8.2. Cenário 1 — Produção Inicial (até 30 usuários simultâneos)
 
 **Período:** Deploy inicial / MVP
 
@@ -717,7 +717,7 @@ flowchart TD
 | **Segurança** | IAM + Secrets Manager | Acesso restrito | Credenciais do banco, JWT e secrets fora do código. |
 | **Rede** | VPC | Subnets públicas e privadas | ALB exposto; backend e banco isolados de acesso público. |
 
-### 5.2.2. Estimativa de Custo Mensal — MVP
+### 8.2.2. Estimativa de Custo Mensal — MVP
 
 | Serviço | Configuração | USD/mês estimado | BRL/mês estimado |
 |---|---|---:|---:|
@@ -732,7 +732,7 @@ flowchart TD
 
 > Valores aproximados, não uma cotação oficial. Referência de câmbio utilizada: US$ 1 ≈ R$ 5,80. O custo real depende da configuração escolhida, armazenamento, transferência de dados, logs, impostos e consumo do ALB.
 
-### 5.2.3. Considerações Técnicas
+### 8.2.3. Considerações Técnicas
 
 Para o primeiro deploy, é possível manter uma única task para cada serviço.
 
@@ -742,7 +742,7 @@ O dimensionamento inicial deve priorizar a validação do funcionamento da aplic
 
 ---
 
-# 🟠 5.3. Cenário 2 — Escalonamento Intermediário (~2.000 usuários cadastrados)
+# 🟠 8.3. Cenário 2 — Escalonamento Intermediário (~2.000 usuários cadastrados)
 
 **Período:** Crescimento / expansão de utilização
 
@@ -762,7 +762,7 @@ O dimensionamento inicial deve priorizar a validação do funcionamento da aplic
 | **Segurança** | IAM + Secrets Manager | Políticas específicas | Permissões por serviço e secrets protegidos. |
 | **Rede** | VPC | Separação por subnets | ALB público, ECS e RDS em rede privada. |
 
-### 5.3.2. Estimativa de Custo Mensal — Escalonamento Intermediário
+### 8.3.2. Estimativa de Custo Mensal — Escalonamento Intermediário
 
 | Serviço | Configuração | USD/mês estimado | BRL/mês estimado |
 |---|---|---:|---:|
@@ -788,13 +788,13 @@ Para o EnerSight, o backend é especialmente importante porque consultas analít
 
 ---
 
-# 🔴 5.4. Cenário 3 — Escalonamento Avançado (~10.000 usuários cadastrados)
+# 🔴 8.4. Cenário 3 — Escalonamento Avançado (~10.000 usuários cadastrados)
 
 **Período:** Expansão / operação de maior porte
 
 **Objetivo:** Sustentar crescimento significativo, maior volume de consultas geoespaciais, múltiplos usuários simultâneos, redundância e maior disponibilidade.
 
-### 5.4.1. Configuração Proposta
+### 8.4.1. Configuração Proposta
 
 | Função | Recurso AWS | Configuração Sugerida | Observações |
 |---|---|---|---|
@@ -809,7 +809,7 @@ Para o EnerSight, o backend é especialmente importante porque consultas analít
 | **Segurança** | IAM + Secrets Manager | Gestão centralizada | Controle de acesso e secrets. |
 | **Rede** | VPC | Multi-AZ | Subnets públicas e privadas, isolamento e redundância. |
 
-### 5.4.2. Estimativa de Custo Mensal — Escalonamento Avançado
+### 8.4.2. Estimativa de Custo Mensal — Escalonamento Avançado
 
 | Serviço | Configuração | USD/mês estimado | BRL/mês estimado |
 |---|---|---:|---:|
@@ -824,7 +824,7 @@ Para o EnerSight, o backend é especialmente importante porque consultas analít
 
 > Estimativa de arquitetura de maior disponibilidade. Valores de RDS Multi-AZ e armazenamento são aproximações para planejamento e devem ser confirmados na AWS Pricing Calculator. Não contempla custos adicionais de transferência de dados, WAF, NAT Gateway, backups excedentes, impostos, suporte e serviços adicionais.
 
-### 5.4.3. Estratégia de Escalabilidade
+### 8.4.3. Estratégia de Escalabilidade
 
 Nesse cenário, a arquitetura permite escalar serviços individualmente:
 
@@ -839,7 +839,7 @@ Para o EnerSight, eu priorizaria o escalonamento do backend Spring Boot e a otim
 
 ---
 
-# 📊 5.5. Conclusão Comparativa
+# 📊 8.5. Conclusão Comparativa
 
 | Fase | Escala estimada | ECS Frontend | ECS Backend | Banco | Custo mensal estimado | Recomendação |
 |---|---|---|---|---|---:|---|
@@ -847,7 +847,7 @@ Para o EnerSight, eu priorizaria o escalonamento do backend Spring Boot e a otim
 | **2 – Intermediária** | ~2.000 usuários cadastrados | 2 tasks | 3 tasks | 4 GB RAM | **R$ 2.483** | Crescimento e escalabilidade horizontal. |
 | **3 – Avançada** | ~10.000 usuários cadastrados | 3 tasks | 6 tasks | 16 GB RAM + Multi-AZ | **R$ 10.324** | Maior disponibilidade e estrutura corporativa. |
 
-### 5.5.1. Comparativo de Custos
+### 8.5.1. Comparativo de Custos
 
 ```mermaid
 xychart-beta
@@ -861,7 +861,7 @@ Os valores apresentados são projeções de infraestrutura e não representam um
 
 ---
 
-# ⚙️ 5.6. Fluxo de Deploy e Funcionamento
+# ⚙️ 8.6. Fluxo de Deploy e Funcionamento
 
 O modelo proposto permite automatizar o processo de entrega do EnerSight.
 
@@ -889,7 +889,7 @@ flowchart TD
     I --> M[Amazon CloudWatch]
 ```
 
-## 5.6.1. Etapas do Pipeline
+## 8.6.1. Etapas do Pipeline
 
 | Etapa | Descrição |
 |---|---|
@@ -905,7 +905,7 @@ flowchart TD
 
 ---
 
-# 📌 5.7. Recomendação Técnica para o EnerSight
+# 📌 8.7. Recomendação Técnica para o EnerSight
 
 Recomenda-se adotar o **Cenário 1 como arquitetura inicial**, estruturando o projeto para permitir a transição para o Cenário 2 sem mudanças significativas no código.
 
@@ -921,7 +921,7 @@ Para a fase inicial, não é recomendado Kubernetes (EKS). O ECS Fargate atende 
 
 ---
 
-## 8. Conclusões e Recomendações
+## 9. Conclusões e Recomendações
 
 A implementação de CI/CD automatizado para AWS ECS Fargate eleva a
 maturidade operacional, com foco em segurança, eficiência e resiliência.
@@ -951,7 +951,7 @@ proporcionando um ciclo de vida de código mais automatizado e auditável.
 
 ------------------------------------------------------------------------
 
-## 9. Referências
+## 10. Referências
 
 1.  [Creating an Amazon ECS task definition using the console --- AWS
     Documentation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html)
@@ -1000,7 +1000,7 @@ proporcionando um ciclo de vida de código mais automatizado e auditável.
 21. [Cloud data migration guide ---
     Liquibase](https://www.liquibase.com/resources/guides/cloud-data-migration-database-migration-to-the-cloud)
 
-# 📚 5.8. Fontes de Referência - Preço
+# 📚 10.1. Fontes de Referência - Preço
 
 - [AWS Fargate – Pricing](https://aws.amazon.com/fargate/pricing/) — cobrança baseada nos recursos de vCPU, memória e armazenamento alocados às tasks.
 - [AWS Elastic Load Balancing – Pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) — cobrança por horas de utilização e unidades LCU do ALB.
