@@ -1,6 +1,6 @@
 # Documentação – Processo | Equipe CoderHood
 
-# Estratégia de CI/CD Automatizado para AWS ECS Fargate via GitHub Actions
+# Estratégia de CD Automatizado para AWS ECS Fargate via GitHub Actions
 
 ## 1. Visão Geral Arquitetural e Decisões Estratégicas
 
