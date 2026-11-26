@@ -20,7 +20,7 @@ O objetivo é detalhar responsabilidades, atividades, ferramentas e decisões t�
 
 ### **Objetivo**
 
-O Deploy Automático visa integrar continuamente o código-fonte das aplicações (Backend Java/Spring Boot e Frontend React/Nginx) com o ambiente de execução em nuvem **AWS ECS Fargate** e **RDS PostgreSQL**.
+O Deploy Automático visa integrar continuamente o código-fonte das aplicações (Backend Java/Spring Boot e Frontend Vue/Nginx) com o ambiente de execução em nuvem **AWS ECS Fargate** e **RDS PostgreSQL**.
 A prática automatiza todo o processo de build, teste, empacotamento e implantação, reduzindo falhas humanas e acelerando a entrega de valor de forma serverless.
 
 ### **Relevância para o Projeto**
