@@ -636,6 +636,291 @@ updates e ajuda a manter a consistência entre código e banco de dados.
 
 ------------------------------------------------------------------------
 
+
+# 🧩 5. Proposta Técnica de Infraestrutura — AWS ECS
+
+## 5.1. Arquitetura Proposta
+
+A proposta de infraestrutura do EnerSight utiliza o Amazon ECS (Elastic Container Service) com AWS Fargate para execução dos containers da aplicação, permitindo escalabilidade horizontal, isolamento de serviços e redução da necessidade de gerenciamento direto de servidores.
+
+A arquitetura é composta por:
+
+- **Frontend:** Vue.js + TypeScript + Vite, compilado em arquivos estáticos e servido por Nginx em container.
+- **Backend:** Java + Spring Boot, responsável pela API REST, autenticação, regras de negócio e processamento.
+- **Banco de Dados:** PostgreSQL com PostGIS, responsável pelo armazenamento relacional, analítico e geoespacial.
+- **Amazon ECS Fargate:** execução e gerenciamento dos containers.
+- **Amazon ECR:** armazenamento das imagens Docker.
+- **Application Load Balancer (ALB):** distribuição de requisições e gerenciamento de tráfego.
+- **Amazon RDS:** banco de dados gerenciado.
+- **AWS Secrets Manager:** armazenamento seguro de credenciais e secrets.
+- **Amazon CloudWatch:** monitoramento, logs e métricas.
+
+### 5.1.1. Fluxo da Arquitetura
+
+```mermaid
+flowchart TD
+    A[Usuários] --> B[HTTPS / Internet]
+    B --> C[Application Load Balancer]
+
+    C --> D[ECS Service - Frontend]
+    C --> E[ECS Service - Backend]
+
+    D --> F[Vue.js + Vite + Nginx]
+    E --> G[Java Spring Boot API]
+
+    G --> H[Amazon RDS PostgreSQL + PostGIS]
+
+    I[GitHub Actions] --> J[Build Docker Images]
+    J --> K[Amazon ECR]
+    K --> L[AWS ECS Fargate]
+
+    L --> D
+    L --> E
+
+    E --> M[Amazon CloudWatch]
+    D --> M
+```
+
+### 5.1.2. Responsabilidade dos Componentes
+
+| Componente | Responsabilidade |
+|---|---|
+| Amazon ECS | Orquestração, gerenciamento e execução dos containers. |
+| AWS Fargate | Execução serverless dos containers, sem gerenciamento direto de servidores EC2. |
+| Amazon ECR | Armazenamento e versionamento das imagens Docker. |
+| Application Load Balancer | Distribuição de requisições e verificação de saúde dos serviços. |
+| Amazon RDS PostgreSQL | Banco de dados relacional gerenciado. |
+| PostGIS | Extensão para armazenamento, consultas e processamento geoespacial. |
+| AWS Secrets Manager | Armazenamento seguro de credenciais e secrets. |
+| Amazon CloudWatch | Monitoramento, logs, métricas e alertas. |
+| GitHub Actions | Automação de build, publicação e deploy. |
+
+---
+
+# 🟢 5.2. Cenário 1 — Produção Inicial (até 30 usuários simultâneos)
+
+**Período:** Deploy inicial / MVP
+
+**Objetivo:** Manter o EnerSight disponível com baixo custo operacional, recursos suficientes para execução das aplicações e facilidade de manutenção.
+
+### 5.2.1. Configuração Proposta
+
+| Função | Recurso AWS | Configuração Sugerida | Observações |
+|---|---|---|---|
+| **Frontend** | ECS Fargate | 0,5 vCPU / 1 GB RAM / 1 task | Vue compilado e servido por Nginx em container. |
+| **Backend** | ECS Fargate | 1 vCPU / 2 GB RAM / 1 task | Java Spring Boot executando API REST, autenticação e regras de negócio. |
+| **Banco de Dados** | Amazon RDS PostgreSQL | db.t4g.small / 2 GB RAM | PostgreSQL com PostGIS para dados geográficos e indicadores. |
+| **Banco / Storage** | Amazon RDS | 30 GB SSD / Single-AZ | Armazenamento inicial para dados relacionais e geoespaciais. |
+| **Load Balancer** | Application Load Balancer | 1 ALB | HTTPS, distribuição de requisições e health checks. |
+| **Imagens Docker** | Amazon ECR | Repositórios separados | Armazenamento das imagens frontend e backend. |
+| **Logs** | Amazon CloudWatch | Monitoramento básico | Logs da aplicação Spring e containers. |
+| **Segurança** | IAM + Secrets Manager | Acesso restrito | Credenciais do banco, JWT e secrets fora do código. |
+| **Rede** | VPC | Subnets públicas e privadas | ALB exposto; backend e banco isolados de acesso público. |
+
+### 5.2.2. Estimativa de Custo Mensal — MVP
+
+| Serviço | Configuração | USD/mês estimado | BRL/mês estimado |
+|---|---|---:|---:|
+| ECS Fargate — Frontend | 0,5 vCPU / 1 GB | US$ 31 | R$ 180 |
+| ECS Fargate — Backend | 1 vCPU / 2 GB | US$ 62 | R$ 360 |
+| RDS PostgreSQL | db.t4g.small | US$ 50 | R$ 290 |
+| RDS Storage | 30 GB | US$ 7 | R$ 41 |
+| Application Load Balancer | 1 ALB + utilização baixa | US$ 33 | R$ 191 |
+| ECR + CloudWatch | Uso básico | US$ 10 | R$ 58 |
+| **Total estimado** | | **US$ 193** | **R$ 1.120/mês** |
+| **Total anual estimado** | | **US$ 2.316** | **R$ 13.440/ano** |
+
+> Valores aproximados, não uma cotação oficial. Referência de câmbio utilizada: US$ 1 ≈ R$ 5,80. O custo real depende da configuração escolhida, armazenamento, transferência de dados, logs, impostos e consumo do ALB.
+
+### 5.2.3. Considerações Técnicas
+
+Para o primeiro deploy, é possível manter uma única task para cada serviço.
+
+Essa configuração reduz custos, mas não oferece alta disponibilidade completa. Caso a task do backend falhe, o ECS poderá reiniciá-la, porém haverá interrupção durante o processo de recuperação.
+
+O dimensionamento inicial deve priorizar a validação do funcionamento da aplicação, consumo real de recursos e comportamento das consultas analíticas e geoespaciais.
+
+---
+
+# 🟠 5.3. Cenário 2 — Escalonamento Intermediário (~2.000 usuários cadastrados)
+
+**Período:** Crescimento / expansão de utilização
+
+**Objetivo:** Atender maior volume de usuários e requisições, garantindo que o frontend e o backend possam escalar independentemente.
+
+### 5.3.1. Configuração Proposta
+
+| Função | Recurso AWS | Configuração Sugerida | Observações |
+|---|---|---|---|
+| **Frontend** | ECS Fargate | 2 × 0,5 vCPU / 1 GB RAM | Distribuição de tarefas, maior tolerância a falhas e capacidade para servir múltiplas requisições. |
+| **Backend** | ECS Fargate | 3 × 1 vCPU / 2 GB RAM | Replicação das APIs Spring Boot, permitindo distribuir requisições entre tasks. |
+| **Banco de Dados** | Amazon RDS PostgreSQL | db.t4g.medium / 4 GB RAM | Maior memória e capacidade para consultas, filtros, operações geoespaciais e acesso simultâneo. |
+| **Banco / Storage** | Amazon RDS | 100 GB SSD / Single-AZ | Capacidade adicional para crescimento de dados. |
+| **Load Balancer** | Application Load Balancer | 1 ALB | Distribui requisições para as tasks saudáveis do backend e frontend. |
+| **Imagens Docker** | Amazon ECR | Repositórios versionados | Pipeline de build e publicação para os serviços. |
+| **Logs** | CloudWatch | Monitoramento ampliado | Métricas de CPU, memória, erros, latência e logs centralizados. |
+| **Segurança** | IAM + Secrets Manager | Políticas específicas | Permissões por serviço e secrets protegidos. |
+| **Rede** | VPC | Separação por subnets | ALB público, ECS e RDS em rede privada. |
+
+### 5.3.2. Estimativa de Custo Mensal — Escalonamento Intermediário
+
+| Serviço | Configuração | USD/mês estimado | BRL/mês estimado |
+|---|---|---:|---:|
+| ECS Fargate — Frontend | 2 × 0,5 vCPU / 1 GB | US$ 62 | R$ 360 |
+| ECS Fargate — Backend | 3 × 1 vCPU / 2 GB | US$ 186 | R$ 1.079 |
+| RDS PostgreSQL | db.t4g.medium | US$ 100 | R$ 580 |
+| RDS Storage | 100 GB | US$ 22 | R$ 128 |
+| Application Load Balancer | 1 ALB + maior utilização | US$ 33 | R$ 191 |
+| ECR + CloudWatch | Uso ampliado | US$ 25 | R$ 145 |
+| **Total estimado** | | **US$ 428** | **R$ 2.483/mês** |
+| **Total anual estimado** | | **US$ 5.136** | **R$ 29.796/ano** |
+
+### 5.3.3. Estratégia de Escalabilidade
+
+Nesse estágio, o ECS pode trabalhar com escalabilidade horizontal:
+
+- **Frontend:** de 2 para 4 tasks conforme necessidade.
+- **Backend:** de 3 para 6 tasks de acordo com CPU, memória e volume de requisições.
+- **Banco:** upgrade vertical da instância RDS quando CPU, memória ou consultas se tornarem gargalos.
+- **ALB:** distribui automaticamente o tráfego entre tasks saudáveis.
+
+Para o EnerSight, o backend é especialmente importante porque consultas analíticas, agregações de DEC/FEC e operações espaciais podem consumir mais CPU e memória do que requisições comuns de cadastro.
+
+---
+
+# 🔴 5.4. Cenário 3 — Escalonamento Avançado (~10.000 usuários cadastrados)
+
+**Período:** Expansão / operação de maior porte
+
+**Objetivo:** Sustentar crescimento significativo, maior volume de consultas geoespaciais, múltiplos usuários simultâneos, redundância e maior disponibilidade.
+
+### 5.4.1. Configuração Proposta
+
+| Função | Recurso AWS | Configuração Sugerida | Observações |
+|---|---|---|---|
+| **Frontend** | ECS Fargate | 3 × 0,5 vCPU / 1 GB RAM | Replicação em diferentes zonas de disponibilidade. |
+| **Backend** | ECS Fargate | 6 × 2 vCPU / 4 GB RAM | Capacidade horizontal para API Spring Boot, consultas e processamento. |
+| **Banco de Dados** | Amazon RDS PostgreSQL | db.r6g.large / 16 GB RAM | Instância com maior capacidade de memória e CPU. |
+| **Banco / HA** | Amazon RDS Multi-AZ | Instância standby | Recuperação em caso de falha na zona de disponibilidade. |
+| **Armazenamento** | RDS SSD | 300 GB | Crescimento de dados analíticos e geoespaciais. |
+| **Load Balancer** | Application Load Balancer | 1 ALB | Distribuição em múltiplas zonas e health checks. |
+| **Imagens Docker** | Amazon ECR | Repositórios com versionamento | Controle das imagens e histórico de releases. |
+| **Logs** | CloudWatch | Logs e dashboards | Observabilidade, alertas, erros, latência e consumo. |
+| **Segurança** | IAM + Secrets Manager | Gestão centralizada | Controle de acesso e secrets. |
+| **Rede** | VPC | Multi-AZ | Subnets públicas e privadas, isolamento e redundância. |
+
+### 5.4.2. Estimativa de Custo Mensal — Escalonamento Avançado
+
+| Serviço | Configuração | USD/mês estimado | BRL/mês estimado |
+|---|---|---:|---:|
+| ECS Fargate — Frontend | 3 × 0,5 vCPU / 1 GB | US$ 93 | R$ 539 |
+| ECS Fargate — Backend | 6 × 2 vCPU / 4 GB | US$ 743 | R$ 4.309 |
+| RDS PostgreSQL Multi-AZ | db.r6g.large | US$ 682 | R$ 3.956 |
+| RDS Storage | 300 GB, estimativa Multi-AZ | US$ 132 | R$ 766 |
+| Application Load Balancer | 1 ALB + maior utilização | US$ 50 | R$ 290 |
+| ECR + CloudWatch | Uso ampliado | US$ 80 | R$ 464 |
+| **Total estimado** | | **US$ 1.780** | **R$ 10.324/mês** |
+| **Total anual estimado** | | **US$ 21.360** | **R$ 123.888/ano** |
+
+> Estimativa de arquitetura de maior disponibilidade. Valores de RDS Multi-AZ e armazenamento são aproximações para planejamento e devem ser confirmados na AWS Pricing Calculator. Não contempla custos adicionais de transferência de dados, WAF, NAT Gateway, backups excedentes, impostos, suporte e serviços adicionais.
+
+### 5.4.3. Estratégia de Escalabilidade
+
+Nesse cenário, a arquitetura permite escalar serviços individualmente:
+
+- **Frontend Vue:** pode aumentar a quantidade de tasks sem alterar o backend.
+- **Backend Spring Boot:** escalabilidade horizontal, com múltiplas instâncias independentes.
+- **Banco PostgreSQL/PostGIS:** aumento de recursos, otimização de índices geoespaciais, consultas e possibilidade futura de réplicas de leitura.
+- **ECS Auto Scaling:** aumentar ou reduzir tasks conforme métricas de CPU, memória e demanda.
+- **Multi-AZ:** operação em zonas distintas para reduzir impacto de falhas de infraestrutura.
+- **CI/CD:** publicação automatizada de novas imagens via GitHub Actions, ECR e ECS.
+
+Para o EnerSight, eu priorizaria o escalonamento do backend Spring Boot e a otimização do banco PostgreSQL/PostGIS antes de aumentar indiscriminadamente todos os recursos, pois consultas geográficas e análises de indicadores podem ser os principais gargalos.
+
+---
+
+# 📊 5.5. Conclusão Comparativa
+
+| Fase | Escala estimada | ECS Frontend | ECS Backend | Banco | Custo mensal estimado | Recomendação |
+|---|---|---|---|---|---:|---|
+| **1 – MVP** | Até 30 simultâneos | 1 task | 1 task | 2 GB RAM | **R$ 1.120** | Operação inicial, validar produto e funcionalidades. |
+| **2 – Intermediária** | ~2.000 usuários cadastrados | 2 tasks | 3 tasks | 4 GB RAM | **R$ 2.483** | Crescimento e escalabilidade horizontal. |
+| **3 – Avançada** | ~10.000 usuários cadastrados | 3 tasks | 6 tasks | 16 GB RAM + Multi-AZ | **R$ 10.324** | Maior disponibilidade e estrutura corporativa. |
+
+### 5.5.1. Comparativo de Custos
+
+```mermaid
+xychart-beta
+    title "Estimativa de custo mensal por cenário"
+    x-axis ["MVP", "Intermediário", "Avançado"]
+    y-axis "Custo mensal (R$)" 0 --> 11000
+    bar [1120, 2483, 10324]
+```
+
+Os valores apresentados são projeções de infraestrutura e não representam uma cotação final da AWS.
+
+---
+
+# ⚙️ 5.6. Fluxo de Deploy e Funcionamento
+
+O modelo proposto permite automatizar o processo de entrega do EnerSight.
+
+```mermaid
+flowchart TD
+    A[Desenvolvedor] --> B[GitHub]
+    B --> C[GitHub Actions]
+
+    C --> D[Build Java Spring Boot]
+    C --> E[Build Vue + Vite]
+
+    D --> F[Docker Image Backend]
+    E --> G[Docker Image Frontend]
+
+    F --> H[Amazon ECR]
+    G --> H
+
+    H --> I[AWS ECS Fargate]
+
+    I --> J[Application Load Balancer]
+    J --> K[Usuários]
+
+    I --> L[Amazon RDS PostgreSQL + PostGIS]
+
+    I --> M[Amazon CloudWatch]
+```
+
+## 5.6.1. Etapas do Pipeline
+
+| Etapa | Descrição |
+|---|---|
+| 1. Commit | Desenvolvedor envia alterações para o GitHub. |
+| 2. CI/CD | GitHub Actions inicia automaticamente o pipeline. |
+| 3. Build Backend | Maven compila a aplicação Java Spring Boot e executa verificações. |
+| 4. Build Frontend | Node.js executa o build da aplicação Vue com Vite. |
+| 5. Docker Build | São geradas imagens Docker independentes para backend e frontend. |
+| 6. ECR | Imagens são publicadas nos repositórios Amazon ECR. |
+| 7. ECS Deploy | ECS atualiza os serviços com as novas imagens. |
+| 8. Health Checks | ALB e ECS verificam a saúde dos containers. |
+| 9. Disponibilização | Aplicação atualizada fica disponível aos usuários. |
+
+---
+
+# 📌 5.7. Recomendação Técnica para o EnerSight
+
+Recomenda-se adotar o **Cenário 1 como arquitetura inicial**, estruturando o projeto para permitir a transição para o Cenário 2 sem mudanças significativas no código.
+
+O backend Spring Boot deve ser stateless sempre que possível, com sessões, dados e estado persistente mantidos fora das tasks, principalmente no banco de dados. Isso permite que várias instâncias da API funcionem simultaneamente.
+
+O frontend Vue pode ser compilado em arquivos estáticos e servido por Nginx em um container leve, reduzindo o consumo de recursos.
+
+O PostgreSQL/PostGIS merece atenção especial, porque a aplicação não é apenas CRUD: possui processamento de dados públicos, indicadores de distribuição elétrica, consultas analíticas e visualização geográfica.
+
+O dimensionamento do banco deverá ser baseado principalmente no volume de dados, complexidade das queries, índices espaciais e concorrência.
+
+Para a fase inicial, não é recomendado Kubernetes (EKS). O ECS Fargate atende ao propósito de orquestração de containers com menor complexidade operacional e permite evoluir a arquitetura conforme a demanda real, sem antecipar custos e esforço de administração de um cluster Kubernetes.
+
+---
+
 ## 8. Conclusões e Recomendações
 
 A implementação de CI/CD automatizado para AWS ECS Fargate eleva a
@@ -714,6 +999,19 @@ proporcionando um ciclo de vida de código mais automatizado e auditável.
     Documentation](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html)
 21. [Cloud data migration guide ---
     Liquibase](https://www.liquibase.com/resources/guides/cloud-data-migration-database-migration-to-the-cloud)
+
+# 📚 5.8. Fontes de Referência
+
+- [AWS Fargate – Pricing](https://aws.amazon.com/fargate/pricing/) — cobrança baseada nos recursos de vCPU, memória e armazenamento alocados às tasks.
+- [AWS Elastic Load Balancing – Pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) — cobrança por horas de utilização e unidades LCU do ALB.
+- [Amazon RDS PostgreSQL – Pricing](https://aws.amazon.com/rds/postgresql/pricing/) — opções de instâncias, Single-AZ, Multi-AZ e armazenamento.
+- [AWS Pricing Calculator](https://calculator.aws/) — ferramenta oficial para simulação de custos.
+- [Amazon ECS](https://aws.amazon.com/ecs/) — serviço de orquestração de containers.
+- [AWS Fargate](https://aws.amazon.com/fargate/) — execução de containers sem gerenciamento direto de servidores.
+- [Amazon ECR](https://aws.amazon.com/ecr/) — registro gerenciado de imagens Docker.
+- [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) — monitoramento, métricas, logs e alertas.
+
+> Os valores são projeções para planejamento. Antes de apresentar o orçamento definitivo, é necessário simular as configurações exatas na AWS Pricing Calculator, pois a região São Paulo tem custos superiores a muitas outras regiões.
 
 ------------------------------------------------------------------------
 
